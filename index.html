@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#12263a"/>
+<title>Sistema de Registro de Grupos Familiares - Consejo Comunal Villa Maury</title>
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#12263a; --hdr:#12263a; --teal:#0f6b6e; --teal-d:#0a4d50; --amber:#d98e04; --red:#b3372b;
+    --bg:#eef2f5; --card:#fff; --card2:#fafcfd; --line:#d5dde4; --line2:#a9b8c4; --muted:#566675; --soft:#e4f0f0; --track:#e6ecf1; --hover:#f1f5f8;
+    --warn-bg:#fff3d6; --warn-t:#6b4700; --warn-line:#f0d9a0; --ok-bg:#dcefee; --ok-line:#b5d8d6;
+    box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --ink:#e6eef5; --hdr:#0a131c; --teal:#1a8a8d; --teal-d:#7fd1d3;
+      --bg:#0f1b26; --card:#17283a; --card2:#1b3045; --line:#2c4258; --line2:#4a647c; --muted:#9db0c1; --soft:#1f3b3d; --track:#2a3f53; --hover:#203549;
+      --warn-bg:#3a2f10; --warn-t:#f3d58a; --warn-line:#6b5520; --ok-bg:#12323a; --ok-line:#285057;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --ink:#e6eef5; --hdr:#0a131c; --teal:#1a8a8d; --teal-d:#7fd1d3;
+    --bg:#0f1b26; --card:#17283a; --card2:#1b3045; --line:#2c4258; --line2:#4a647c; --muted:#9db0c1; --soft:#1f3b3d; --track:#2a3f53; --hover:#203549;
+    --warn-bg:#3a2f10; --warn-t:#f3d58a; --warn-line:#6b5520; --ok-bg:#12323a; --ok-line:#285057;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Segoe UI',Tahoma,Verdana,sans-serif}
+  h1,h2,h3,h4{font-family:Georgia,'Times New Roman',serif;margin:0;color:var(--ink)}
+  button,input,select,textarea{font:inherit}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+  /* Cabecera */
+  .marca{display:flex;gap:14px;align-items:center;min-width:0}.logo{width:72px;height:72px;object-fit:cover;border-radius:12px;border:2px solid #5d7387;flex:none}
+  @media (max-width:560px){.logo{width:56px;height:56px}}
+  @media print{.logo{display:none}}
+  header.top{background:var(--hdr);color:#fff;padding:18px 24px 0}
+  .top-row{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+  .top h1{color:#fff;font-size:1.55rem;line-height:1.25}
+  .top .sub{color:#b9c9d6;font-size:.95rem;margin-top:4px;max-width:70ch}
+  .switches{display:flex;gap:8px;flex-wrap:wrap}
+  .sw{background:transparent;border:1px solid #5d7387;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.9rem}
+  .sw[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1b1500;font-weight:600}
+  nav.tabs{display:flex;gap:4px;margin-top:16px;flex-wrap:wrap}
+  nav.tabs button{background:transparent;border:0;color:#b9c9d6;padding:10px 18px;cursor:pointer;border-radius:8px 8px 0 0;font-size:1rem}
+  nav.tabs button[aria-selected="true"]{background:var(--bg);color:var(--ink);font-weight:600}
+  #banner{padding:8px 24px;font-size:.92rem;font-weight:600}
+  #banner.demo{background:var(--warn-bg);color:var(--warn-t);border-bottom:1px solid var(--warn-line)}
+  #banner.real{background:var(--ok-bg);color:var(--teal-d);border-bottom:1px solid var(--ok-line)}
+
+  main{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
+  .tab{display:none}.tab.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .grid{display:grid;gap:16px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
+  .kpi{border-left:5px solid var(--teal)}
+  .kpi b{display:block;font:700 2.3rem/1.1 Georgia,serif;color:var(--teal-d)}
+  .kpi span{color:var(--muted);font-size:.92rem}
+  .charts{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+  .card h3{font-size:1.1rem;margin-bottom:12px}
+  .hallazgos{border-left:5px solid var(--amber);margin-bottom:16px}
+  .hallazgos ul{margin:8px 0 0;padding-left:20px}
+  .hallazgos li{margin:4px 0}
+  .nota{color:var(--muted);font-size:.85rem;margin-top:10px}
+
+  /* Barras */
+  .bar-row{display:grid;grid-template-columns:130px 1fr 78px;gap:10px;align-items:center;margin:7px 0;font-size:.93rem}
+  .bar-t{background:var(--track);border-radius:6px;height:16px;overflow:hidden}
+  .bar-t i{display:block;height:100%;background:var(--teal);border-radius:6px}
+  .bar-v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .donut-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .donut span{background:var(--card);width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:700 1.5rem Georgia,serif}
+  .legend{list-style:none;margin:0;padding:0;font-size:.93rem}
+  .legend li{display:flex;gap:8px;align-items:center;margin:4px 0}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .vacio{color:var(--muted);font-style:italic}
+
+  /* Botones */
+  .btn{border:0;border-radius:7px;padding:9px 15px;cursor:pointer;font-weight:600;color:#fff;background:var(--teal)}
+  .btn:hover{filter:brightness(.9)}
+  .btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+  .btn.sec:hover{background:var(--hover)}
+  .btn.warn{background:var(--amber);color:#1b1500}
+  .btn.danger{background:var(--red)}
+  .btn.sm{padding:5px 10px;font-size:.85rem}
+  .barra{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .barra .grow{flex:1;min-width:230px}
+  #buscador,#buscaCedula{width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink)}
+
+  /* Grupos */
+  .grupo{margin-bottom:14px}
+  .grupo h3{font-size:1.15rem}
+  .meta{color:var(--muted);font-size:.93rem;margin:3px 0}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .chip{background:var(--soft);color:var(--teal-d);padding:2px 10px;border-radius:999px;font-size:.85rem}
+  .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .miembros{margin-top:14px;display:none}
+  .miembros.on{display:block}
+  details.mi{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--card2)}
+  details.mi summary{padding:10px 14px;cursor:pointer;font-weight:600}
+  details.mi summary small{font-weight:400;color:var(--muted);margin-left:6px}
+  .ficha{padding:4px 16px 14px}
+  .ficha h4{font:600 .95rem 'Segoe UI',sans-serif;color:var(--teal-d);margin:14px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+  dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px;margin:0;font-size:.92rem}
+  dt{color:var(--muted);font-size:.8rem}
+  dd{margin:0;word-break:break-word}
+
+  /* Formularios / diálogo */
+  dialog{background:var(--card);color:var(--ink);border:0;border-radius:12px;padding:0;width:min(820px,94vw);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(18,38,58,.55)}
+  .dlg-h{padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
+  .dlg-b{padding:6px 22px 14px}
+  .dlg-f{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:var(--card)}
+  fieldset{border:0;padding:0;margin:14px 0 0}
+  legend{font-weight:700;color:var(--teal-d);padding:0;margin-bottom:6px}
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px}
+  .fld{display:flex;flex-direction:column;gap:3px;font-size:.88rem;color:var(--muted)}
+  .fld.ancho{grid-column:1/-1}
+  .fld input,.fld select,.fld textarea{padding:8px 10px;border:1px solid var(--line2);border-radius:6px;color:var(--ink);background:var(--card);width:100%}
+  .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+  .checks label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:.93rem}
+  .checks input{width:auto}
+
+  /* Ficha del proyecto */
+  .two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  ol.guion{padding-left:20px;margin:6px 0 0}
+  ol.guion li{margin:6px 0}
+
+  #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#12263a;border:1px solid var(--line2);color:#fff;padding:10px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+  #toast.on{opacity:1;transform:translateX(-50%)}
+  .solo-imprimir{display:none}
+  .qr-box{width:min(280px,70vw);margin:10px auto;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .qr-box svg{display:block;width:100%;height:auto}
+  .qr-vacio{padding:14px;color:var(--muted)}
+
+  @media (max-width:560px){.bar-row{grid-template-columns:96px 1fr 70px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media print{
+    :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+      color-scheme:light; --ink:#12263a; --teal-d:#0a4d50; --card:#fff; --card2:#fff; --line:#d5dde4; --muted:#566675; --soft:#e4f0f0; --track:#e6ecf1; --bg:#fff;
+    }
+    body{background:#fff;color:#12263a;font-size:12px}
+    header.top,#banner,.barra,.acciones,nav.tabs,#toast,.no-print{display:none!important}
+    .solo-imprimir{display:block;margin-bottom:12px}
+    .tab{display:none!important}
+    body.print-panel #tab-panel,body.print-grupos #tab-grupos{display:block!important}
+    .miembros{display:block!important}
+    .card{break-inside:avoid;box-shadow:none}
+  }
+  [hidden]{display:none!important}
+  .telfila{display:flex;gap:8px}
+  .telfila select{flex:0 0 48%;width:auto}
+  .telfila input{flex:1;min-width:0}
+  .bloqueo{position:fixed;inset:0;z-index:100;background:var(--hdr);display:grid;place-items:center;padding:20px;overflow:auto}
+  .bloqueo .caja{background:var(--card);color:var(--ink);border-radius:14px;padding:28px;width:min(430px,100%);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .bloqueo h2{font-size:1.4rem;margin-bottom:6px}
+  .bloqueo form{display:grid;gap:12px;margin-top:14px}
+  .bloqueo .error{color:var(--red);min-height:1.3em;font-size:.92rem}
+  .bloqueo .btn{width:100%}
+  html.bloqueado header.top,html.bloqueado #banner,html.bloqueado main{display:none!important}
+  @media print{.bloqueo{display:none!important}}
+  .codigo{font:700 1.45rem/1.3 Consolas,'Courier New',monospace;letter-spacing:.08em;text-align:center;background:var(--soft);color:var(--teal-d);border-radius:10px;padding:14px;margin:12px 0;word-break:break-all;user-select:all}
+  .bloqueo .acciones .btn{width:auto}
+  .bloqueo .chk,.chk{display:flex;gap:8px;align-items:center;margin:14px 0;font-size:.95rem}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .enlace{background:none;border:0;color:var(--teal-d);text-decoration:underline;cursor:pointer;padding:0;font:inherit}
+  .resultado{background:var(--soft);border:1px solid var(--ok-line);border-left:5px solid var(--teal);border-radius:8px;padding:10px 14px;margin-bottom:14px}
+  .resultado.no{background:var(--warn-bg);border-color:var(--warn-line);border-left-color:var(--amber);color:var(--warn-t)}
+  #informe{display:none}
+  @page informe{size:landscape;margin:12mm}
+  @media print{
+    dialog{display:none!important}
+    .inf{page:informe}
+    body.print-informe #informe{display:block;color:#000;background:#fff;font-size:10pt}
+    body.print-informe main{display:none!important}
+    .inf h1{font:700 16pt Georgia,serif;margin:0 0 2pt;color:#000}
+    .inf .sub{color:#333;font-size:10pt;margin-bottom:8pt}
+    .inf .datos{margin:4pt 0 6pt;font-size:10pt;line-height:1.45}
+    .inf table{width:100%;border-collapse:collapse;margin:6pt 0}
+    .inf th,.inf td{border:1px solid #555;padding:3pt 5pt;text-align:left;vertical-align:top}
+    .inf th{background:#e8e8e8;font-weight:700}
+    .inf thead{display:table-header-group}
+    .inf tr{break-inside:avoid}
+    .inf .ficha{break-after:page}
+    .inf .ficha:last-child{break-after:auto}
+    .inf .banda td{background:#d9e6ee;font-weight:700}
+  }
+.compartir{margin-top:14px;padding-top:12px;border-top:1px solid #8884}.compartir h4{margin:0 0 6px}.qrfila{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}.qrimg{background:#fff;padding:6px;border-radius:8px;line-height:0}.enlacebox{width:100%;min-width:220px;padding:8px;border:1px solid #8886;border-radius:6px;font:inherit;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div class="marca"><img class="logo" src="data:image/jpeg;base64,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" alt="Logo Villa Maury" width="72" height="72">
+    <div>
+      <h1 id="hTitulo">Sistema de registro de grupos familiares</h1>
+      <div class="sub" id="hSub">Consejo Comunal Villa Maury</div>
+    </div>
+    </div>
+    <div class="switches">
+      <button class="sw" id="swModo" data-a="modo" aria-pressed="true" title="Cambia entre datos ficticios y datos reales"></button>
+      <button class="sw" data-a="compartir" title="Enlace y código QR para abrir esta aplicación en otro dispositivo">Compartir / QR</button>
+      <button class="sw" id="swSync" data-a="sync-abrir" aria-pressed="false" title="Sincronización en tiempo real entre equipos">Sincronización: apagada</button>
+      <button class="sw" data-a="bloquear" title="Bloquea el programa; se pedirá la contraseña de nuevo">Bloquear</button>
+      <button class="sw" data-a="salir" title="Bloquea el programa y cierra la ventana">Salir</button>
+      <button class="sw" id="swMask" data-a="mask" aria-pressed="true" title="Oculta cédulas, teléfonos, correos y carnet"></button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="panel" aria-selected="true">Panel de indicadores</button>
+    <button role="tab" data-tab="grupos" aria-selected="false">Grupos familiares</button>
+    <button role="tab" data-tab="proyecto" aria-selected="false">Ficha del proyecto</button>
+  </nav>
+</header>
+<div id="banner"></div>
+
+<main>
+  <div class="solo-imprimir">
+    <h2 id="pTitulo"></h2>
+    <div id="pSub"></div>
+  </div>
+
+  <!-- PANEL -->
+  <section class="tab on" id="tab-panel">
+    <div class="barra no-print">
+      <button class="btn sec" data-a="imprimir-panel">Imprimir o guardar panel en PDF</button>
+    </div>
+    <div id="panel"></div>
+  </section>
+
+  <!-- GRUPOS -->
+  <section class="tab" id="tab-grupos">
+    <div class="barra">
+      <div class="grow"><input id="buscador" type="search" placeholder="Buscar por nombre, cédula, torre o socio productivo" aria-label="Buscar grupo familiar"></div>
+      <button class="btn" data-a="nuevo-grupo">+ Nuevo grupo familiar</button>
+      <button class="btn sec" data-a="csv">Exportar a CSV (Excel)</button>
+      <button class="btn sec" data-a="informe">Exportar para imprimir</button>
+      <button class="btn sec" data-a="imprimir-grupos">Imprimir pantalla / PDF</button>
+    </div>
+    <div class="barra">
+      <div class="grow"><input id="buscaCedula" type="search" autocomplete="off" placeholder="Cédula del jefe de familia (ej: V12345678)" aria-label="Buscar el núcleo familiar por la cédula del jefe de familia"></div>
+      <button class="btn" data-a="buscar-cedula">Buscar núcleo familiar</button>
+      <button class="btn sec" data-a="limpiar-cedula" hidden>Ver todos</button>
+    </div>
+    <div class="barra">
+      <button class="btn sec sm" data-a="demo">Cargar datos de demostración</button>
+      <button class="btn sec sm" data-a="respaldo">Descargar respaldo (JSON)</button>
+      <button class="btn sec sm" data-a="restaurar">Restaurar respaldo</button>
+      <button class="btn sec sm" data-a="vaciar">Vaciar datos de este modo</button>
+      <input type="file" id="fileRestaurar" accept=".json,application/json" hidden>
+    </div>
+    <div id="resultadoCedula"></div>
+    <div id="lista"></div>
+  </section>
+
+  <!-- PROYECTO -->
+  <section class="tab" id="tab-proyecto">
+    <div class="grid two">
+      <div class="card">
+        <h3>Datos de la tesis</h3>
+        <p class="meta">Se muestran en la cabecera y en los PDF. Se guardan en este navegador.</p>
+        <form id="formProyecto" class="fgrid" style="grid-template-columns:1fr">
+          <label class="fld">Título de la tesis<textarea name="titulo" rows="2"></textarea></label>
+          <label class="fld">Autor/a<input name="autor"></label>
+          <label class="fld">Tutor/a<input name="tutor"></label>
+          <label class="fld">Institución<input name="institucion"></label>
+          <label class="fld">Objetivo general<textarea name="objetivo" rows="3"></textarea></label>
+          <div><button class="btn" type="submit">Guardar ficha</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Guion sugerido para la demostración</h3>
+        <ol class="guion">
+          <li>Activa el <b>modo demostración</b> y deja activado <b>ocultar datos sensibles</b>.</li>
+          <li>En el <b>Panel de indicadores</b> explica qué decisiones permite tomar el consejo comunal.</li>
+          <li>En <b>Grupos familiares</b> registra una familia nueva y agrega un miembro.</li>
+          <li>Busca por nombre o cédula para mostrar la recuperación rápida de información.</li>
+          <li>Vuelve al panel: los indicadores cambian con el nuevo registro.</li>
+          <li>Exporta a <b>CSV</b> y ábrelo en Excel para mostrar la interoperabilidad.</li>
+          <li>Menciona el <b>respaldo JSON</b> como medida de seguridad de la información.</li>
+          <li>Muestra la <b>seguridad</b>: contraseña de entrada, datos cifrados y bloqueo automático.</li>
+        </ol>
+        <p class="nota">Antes de la defensa: abre este archivo en el mismo navegador y computador que usarás, carga los datos de demostración y descarga un respaldo.</p>
+      </div>
+      <div class="card">
+        <h3>Seguridad</h3>
+        <p class="meta" id="segEstado"></p>
+        <ul class="guion">
+          <li>La contraseña se pide cada vez que se abre el programa.</li>
+          <li>Los datos reales se guardan <b>cifrados</b> (AES-256) en este navegador.</li>
+          <li>El programa se bloquea solo tras 10 minutos sin uso.</li>
+          <li>Los respaldos JSON también van cifrados.</li>
+          <li>Se puede recuperar el acceso con el <b>código de recuperación</b> que se entrega al crear la contraseña.</li>
+        </ul>
+        <div class="acciones"><button class="btn" data-a="bloquear">Bloquear ahora</button><button class="btn sec" data-a="cambiar-clave">Cambiar contraseña</button><button class="btn sec" data-a="nuevo-codigo">Nuevo código de recuperación</button></div>
+        <p class="nota"><b>¿Olvidó la contraseña?</b> En la pantalla de entrada pulse “¿Olvidó la contraseña?” y escriba su <b>código de recuperación</b>: podrá crear una contraseña nueva sin perder los datos. Guarde ese código en un lugar seguro, aparte del computador.</p>
+      </div>
+      <div class="card">
+        <h3>Sincronización en tiempo real</h3>
+        <p class="meta" id="syncEstado"></p>
+        <div class="acciones"><button class="btn" data-a="sync-abrir">Configurar servidor</button><button class="btn sec" data-a="sync-ahora">Sincronizar ahora</button><button class="btn sec" data-a="sync-compartir">Descargar copia para compartir</button><button class="btn sec" data-a="sync-off">Desconectar</button></div>
+        <ul class="guion">
+          <li>Cada cambio (registrar, editar o eliminar) se envía al servidor y aparece en los demás equipos conectados <b>al instante</b>.</li>
+          <li>Los datos viajan y se guardan en el servidor <b>cifrados</b> con la misma clave del programa: el servidor no puede leerlos.</li>
+          <li>Sin internet o sin servidor, el programa sigue funcionando: los cambios se guardan aquí y se envían solos al reconectar.</li>
+          <li>Si dos personas editan <b>el mismo grupo</b> a la vez, queda el último cambio guardado. Si editan grupos distintos, no se pisan.</li>
+          <li>Solo sincroniza el <b>modo datos reales</b>. Los datos de demostración nunca salen de este equipo.</li>
+        </ul>
+        <div id="compartirBox"></div>
+        <p class="nota">Para añadir otro equipo: abra la página, elija “Ya uso Villa Maury en otro equipo” en la pantalla de contraseña y escriba la dirección del servidor y la contraseña del registro.</p>
+      </div>
+      <div class="card">
+        <h3>Instalar como aplicación</h3>
+        <p class="meta" id="instEstado"></p>
+        <div class="acciones"><button class="btn" id="btnInstalar" data-a="instalar" hidden>Instalar como app</button></div>
+        <ul class="guion">
+          <li><b>Computadora (Chrome o Edge):</b> abra la página publicada en internet y pulse el ícono de instalar en la barra de direcciones, o el menú ⋮ → “Instalar…”.</li>
+          <li><b>Android (Chrome):</b> menú ⋮ → “Instalar aplicación” o “Añadir a la pantalla principal”.</li>
+          <li><b>iPhone (Safari):</b> botón Compartir → “Añadir a pantalla de inicio”.</li>
+          <li><b>Windows sin internet:</b> use <b>Instalar_como_app.bat</b>: crea un ícono “Villa Maury” en el escritorio.</li>
+        </ul>
+        <p class="nota">Instalarla no cambia dónde se guardan los datos: siguen en este dispositivo y cifrados con su contraseña.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="informe"></div>
+<div id="bloqueo" class="bloqueo" hidden></div>
+<dialog id="dlg"><form id="dlgForm" novalidate></form></dialog>
+<div id="toast" role="status"></div>
+
+<script>window.VM_SERVIDOR='';</script>
+<script>
+(() => {
+  /* ============ Constantes ============ */
+  /* ============ Enlace público y código QR ============ */
+  const PUBLIC_URL = '';   // vacío: el código QR usa automáticamente la dirección donde esté publicada la página
+/* ===== Generador de QR (modo byte, corrección M, versiones 1-10). Sin dependencias. ===== */
+function qrMatriz(texto, mascaraForzada) {
+  const datos = Array.from(new TextEncoder().encode(texto));
+  const ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];   // palabras de corrección por bloque (nivel M)
+  const BLQ = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];             // bloques (nivel M)
+  const crudos = v => {
+    let r = (16 * v + 128) * v + 64;
+    if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; }
+    return Math.floor(r / 8);
+  };
+  const capacidad = v => crudos(v) - ECC[v] * BLQ[v];
+  let ver = 1;
+  for (; ver <= 10; ver++) { const bitsLen = ver < 10 ? 8 : 16; if (4 + bitsLen + datos.length * 8 <= capacidad(ver) * 8) break; }
+  if (ver > 10) throw new Error('Enlace demasiado largo para el QR');
+
+  /* --- Bits de datos --- */
+  const bits = [];
+  const poner = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  poner(4, 4); poner(datos.length, ver < 10 ? 8 : 16);
+  datos.forEach(b => poner(b, 8));
+  const capBits = capacidad(ver) * 8;
+  poner(0, Math.min(4, capBits - bits.length));
+  while (bits.length % 8) bits.push(0);
+  for (let pad = 0xEC; bits.length < capBits; pad ^= 0xEC ^ 0x11) poner(pad, 8);
+  const cw = [];
+  for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+
+  /* --- Reed-Solomon --- */
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+  const divisor = g => {
+    const r = new Array(g).fill(0); r[g - 1] = 1; let raiz = 1;
+    for (let i = 0; i < g; i++) { for (let j = 0; j < g; j++) { r[j] = mul(r[j], raiz); if (j + 1 < g) r[j] ^= r[j + 1]; } raiz = mul(raiz, 2); }
+    return r;
+  };
+  const resto = (d, div) => {
+    const r = new Array(div.length).fill(0);
+    for (const b of d) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); }
+    return r;
+  };
+  const nBlq = BLQ[ver], eccLen = ECC[ver], raw = crudos(ver);
+  const cortos = nBlq - raw % nBlq, largoCorto = Math.floor(raw / nBlq);
+  const div = divisor(eccLen), bloques = [];
+  for (let i = 0, k = 0; i < nBlq; i++) {
+    const len = largoCorto - eccLen + (i < cortos ? 0 : 1);
+    const dat = cw.slice(k, k + len); k += len;
+    const ecc = resto(dat, div);
+    if (i < cortos) dat.push(0);
+    bloques.push(dat.concat(ecc));
+  }
+  const todo = [];
+  for (let i = 0; i < bloques[0].length; i++)
+    bloques.forEach((b, j) => { if (i !== largoCorto - eccLen || j >= cortos) todo.push(b[i]); });
+
+  /* --- Matriz --- */
+  const N = ver * 4 + 17;
+  const mod = Array.from({ length: N }, () => new Array(N).fill(false));
+  const fun = Array.from({ length: N }, () => new Array(N).fill(false));
+  const setF = (x, y, v) => { mod[y][x] = v; fun[y][x] = true; };
+  const bit = (x, i) => ((x >>> i) & 1) !== 0;
+  for (let i = 0; i < N; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+  const buscador = (x, y) => {
+    for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+      const d = Math.max(Math.abs(dx), Math.abs(dy)), xx = x + dx, yy = y + dy;
+      if (xx >= 0 && xx < N && yy >= 0 && yy < N) setF(xx, yy, d !== 2 && d !== 4);
+    }
+  };
+  buscador(3, 3); buscador(N - 4, 3); buscador(3, N - 4);
+  const nAl = ver === 1 ? 0 : Math.floor(ver / 7) + 2;
+  const pos = [];
+  if (nAl) {
+    const paso = Math.ceil((ver * 4 + 4) / (nAl * 2 - 2)) * 2;
+    pos.push(6);
+    for (let p = N - 7; pos.length < nAl; p -= paso) pos.splice(1, 0, p);
+  }
+  for (let i = 0; i < nAl; i++) for (let j = 0; j < nAl; j++) {
+    if ((i === 0 && j === 0) || (i === 0 && j === nAl - 1) || (i === nAl - 1 && j === 0)) continue;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(pos[i] + dx, pos[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+  }
+  const formato = m => {
+    const d = (0 << 3) | m; let r = d;                     // nivel M = 00
+    for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    const b = ((d << 10) | r) ^ 0x5412;
+    for (let i = 0; i <= 5; i++) setF(8, i, bit(b, i));
+    setF(8, 7, bit(b, 6)); setF(8, 8, bit(b, 7)); setF(7, 8, bit(b, 8));
+    for (let i = 9; i < 15; i++) setF(14 - i, 8, bit(b, i));
+    for (let i = 0; i < 8; i++) setF(N - 1 - i, 8, bit(b, i));
+    for (let i = 8; i < 15; i++) setF(8, N - 15 + i, bit(b, i));
+    setF(8, N - 8, true);
+  };
+  formato(0);
+  if (ver >= 7) {
+    let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+    const b = (ver << 12) | r;
+    for (let i = 0; i < 18; i++) { const a = N - 11 + (i % 3), c = Math.floor(i / 3); setF(a, c, bit(b, i)); setF(c, a, bit(b, i)); }
+  }
+  /* colocar datos en zigzag */
+  let idx = 0;
+  for (let der = N - 1; der >= 1; der -= 2) {
+    if (der === 6) der = 5;
+    for (let v = 0; v < N; v++) for (let j = 0; j < 2; j++) {
+      const x = der - j, arriba = ((der + 1) & 2) === 0, y = arriba ? N - 1 - v : v;
+      if (!fun[y][x] && idx < todo.length * 8) { mod[y][x] = bit(todo[idx >>> 3], 7 - (idx & 7)); idx++; }
+    }
+  }
+  const mascara = m => {
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      let inv;
+      switch (m) {
+        case 0: inv = (x + y) % 2 === 0; break;
+        case 1: inv = y % 2 === 0; break;
+        case 2: inv = x % 3 === 0; break;
+        case 3: inv = (x + y) % 3 === 0; break;
+        case 4: inv = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; break;
+        case 5: inv = (x * y) % 2 + (x * y) % 3 === 0; break;
+        case 6: inv = ((x * y) % 2 + (x * y) % 3) % 2 === 0; break;
+        default: inv = ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+      }
+      if (!fun[y][x] && inv) mod[y][x] = !mod[y][x];
+    }
+  };
+  const penalizacion = () => {
+    let p = 0;
+    for (let y = 0; y < N; y++) for (const horiz of [true, false]) {
+      let run = 1;
+      for (let i = 1; i < N; i++) {
+        const a = horiz ? mod[y][i] : mod[i][y], b = horiz ? mod[y][i - 1] : mod[i - 1][y];
+        if (a === b) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1;
+      }
+    }
+    for (let y = 0; y < N - 1; y++) for (let x = 0; x < N - 1; x++) { const c = mod[y][x]; if (c === mod[y][x + 1] && c === mod[y + 1][x] && c === mod[y + 1][x + 1]) p += 3; }
+    let negros = 0; mod.forEach(f => f.forEach(c => { if (c) negros++; }));
+    p += Math.floor(Math.abs(negros * 20 - N * N * 10) / (N * N)) * 10;
+    return p;
+  };
+  let mejor = 0;
+  if (mascaraForzada === undefined) {
+    let min = Infinity;
+    for (let m = 0; m < 8; m++) { mascara(m); formato(m); const p = penalizacion(); if (p < min) { min = p; mejor = m; } mascara(m); }
+  } else mejor = mascaraForzada;
+  mascara(mejor); formato(mejor);
+  return mod;
+}
+
+function qrSvg(texto) {
+  const m = qrMatriz(texto), n = m.length, b = 4;
+  let d = '';
+  m.forEach((fila, y) => fila.forEach((c, x) => { if (c) d += `M${x + b},${y + b}h1v1h-1z`; }));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2 * b} ${n + 2 * b}" shape-rendering="crispEdges" role="img" aria-label="Código QR del enlace"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+
+
+  const ls = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* almacenamiento no disponible */ } };
+
+  const KEY_REAL = 'gruposFamiliaresVillaMaury';       // misma clave del programa original
+  const KEY_DEMO = 'gruposFamiliaresVillaMaury_DEMO';
+  const KEY_MODO = 'vm_modo', KEY_MASK = 'vm_mask', KEY_PROY = 'vm_proyecto';
+  const COL = ['#0f6b6e','#d98e04','#3b6ea5','#b3372b','#7a5c99','#5b8c3e','#8a6d3b'];
+  const NECESIDADES = ['Alimentación','Salud','Empleo','Educación','Vivienda','Servicios públicos','Otros'];
+  const VIVIENDA = ['Propia','Alquilada','Prestada','En invasión','Otra'];
+  const SI_NO = ['No','Sí'];
+  const SENSIBLES = ['cedula','enfermedadQuePadece','medicamentosCuales','correoElectronico','nroTelefonico','codigoCarnetPatria','serialCarnetPatria','direccionCompleta','nroBeneficiario','telefono','correo','direccion'];
+
+  /* Esquema de campos del miembro (sección, clave, etiqueta, tipo, opciones) */
+  const CAMPOS = [
+    ['Identificación','nacionalidad','Nacionalidad','select',['Venezolano/a','Extranjero/a']],
+    ['Identificación','cedulado','¿Cedulado/a?','select',SI_NO],
+    ['Identificación','cedula','Cédula (ej: V12345678)','text',null,'[VEve][0-9]{7,9}'],
+    ['Identificación','parentesco','Parentesco','select',['Jefe/a de familia','Cónyuge','Hijo/a','Padre/Madre','Abuelo/a','Nieto/a','Hermano/a','Sobrino/a','Otro']],
+    ['Identificación','primerNombre','Primer nombre','text'],
+    ['Identificación','segundoNombre','Segundo nombre','text'],
+    ['Identificación','primerApellido','Primer apellido','text'],
+    ['Identificación','segundoApellido','Segundo apellido','text'],
+    ['Datos personales','fechaNacimiento','Fecha de nacimiento','date'],
+    ['Datos personales','sexo','Sexo','select',['Femenino','Masculino','Otro']],
+    ['Datos personales','estadoCivil','Estado civil','select',['Soltero/a','Casado/a','Concubino/a','Viudo/a','Divorciado/a']],
+    ['Datos personales','extranjero','¿Es extranjero/a?','select',SI_NO],
+    ['Datos personales','anoIngresoPais','Año de ingreso al país','text'],
+    ['Contacto','correoElectronico','Correo electrónico','email'],
+    ['Contacto','nroTelefonico','Teléfono','telefono'],
+    ['Educación, trabajo y salud','gradoInstruccion','Grado de instrucción','select',['Sin instrucción','Primaria','Bachiller','Técnico','Universitario','Postgrado']],
+    ['Educación, trabajo y salud','estudia','¿Estudia actualmente?','select',SI_NO],
+    ['Educación, trabajo y salud','carreraCursa','Grado o carrera que cursa','text'],
+    ['Educación, trabajo y salud','institucion','Institución','text'],
+    ['Educación, trabajo y salud','ocupacion','Profesión u oficio','text'],
+    ['Educación, trabajo y salud','situacionLaboral','Situación laboral','select',['No aplica','Empleado/a','Trabajador/a independiente','Desempleado/a','Jubilado/Pensionado','Ama de casa','Estudiante','Otro']],
+    ['Educación, trabajo y salud','lugarTrabajo','Lugar de trabajo / empresa','text'],
+    ['Educación, trabajo y salud','clasificacionIngreso','Clasificación de ingreso','select',['Bajo','Medio','Alto']],
+    ['Educación, trabajo y salud','padeceEnfermedad','¿Padece alguna enfermedad?','select',SI_NO],
+    ['Educación, trabajo y salud','enfermedadQuePadece','Si es afirmativo, explique cuál','text'],
+    ['Educación, trabajo y salud','tomaMedicamentos','¿Toma medicamentos?','select',SI_NO],
+    ['Educación, trabajo y salud','medicamentosCuales','Si es afirmativo, ¿cuáles medicamentos?','text'],
+    ['Participación','practicaDeporte','¿Practica algún deporte?','select',SI_NO],
+    ['Participación','deporteCual','Si es afirmativo, ¿cuál deporte?','text'],
+    ['Participación','perteneceMision','¿Pertenece a alguna misión?','select',SI_NO],
+    ['Participación','inscritoFAOVFAVV','¿Inscrito en FAOV/FAVV?','select',SI_NO],
+    ['Participación','clasificacionFamilia','Clasificación de la familia','select',['Nuclear','Extendida','Monoparental','Compuesta']],
+    ['Carnet de la Patria','codigoCarnetPatria','Código','text'],
+    ['Carnet de la Patria','serialCarnetPatria','Serial','text'],
+    ['Adjudicación de vivienda','nroBeneficiario','N° de beneficiario','text'],
+    ['Adjudicación de vivienda','estado','Estado','text'],
+    ['Adjudicación de vivienda','municipio','Municipio','text'],
+    ['Adjudicación de vivienda','parroquia','Parroquia','text'],
+    ['Adjudicación de vivienda','direccionCompleta','Dirección completa','text'],
+    ['Adjudicación de vivienda','desarrollo','Desarrollo','text'],
+    ['Adjudicación de vivienda','etapa','Etapa','text'],
+    ['Adjudicación de vivienda','torre','Torre','text'],
+    ['Adjudicación de vivienda','piso','Piso','text'],
+    ['Adjudicación de vivienda','nroApartamentoCasa','N° de apartamento/casa','text'],
+    ['Adjudicación de vivienda','nomenclatura','Nomenclatura','text'],
+    ['Adjudicación de vivienda','fechaAdjudicacion','Fecha de adjudicación','date'],
+    ['Adjudicación de vivienda','organizacionConstructor','Organización / ente constructor','text'],
+    ['Observaciones','incidencias','Incidencias (observaciones)','text'],
+  ];
+  const DEFAULTS = {tomaMedicamentos:'No',cedulado:'Sí',padeceEnfermedad:'No',situacionLaboral:'No aplica',nacionalidad:'Venezolano/a',estadoCivil:'Soltero/a',sexo:'Femenino',extranjero:'No',gradoInstruccion:'Primaria',
+    estudia:'No',clasificacionIngreso:'Bajo',practicaDeporte:'No',perteneceMision:'No',inscritoFAOVFAVV:'No',clasificacionFamilia:'Nuclear'};
+
+  /* Columnas del CSV: mismas del programa original */
+  const CSV_COLS = [
+    ['N° BENEFICIARIO','nroBeneficiario'],['ESTADO','estado'],['MUNICIPIO','municipio'],['PARROQUIA','parroquia'],['DIRECCION','direccionCompleta'],
+    ['DESARROLLO','desarrollo'],['ETAPA','etapa'],['TORRE','torre'],['PISO','piso'],['N° APARTAMEN/ CASA','nroApartamentoCasa'],
+    ['NOMENCLATURA','nomenclatura'],['FECHA DE ADJUDICACION','fechaAdjudicacion'],['ORGANIZACIÓN / ENTE CONTRUCTOR','organizacionConstructor'],
+    ['Nacionalidad','nacionalidad'],['Cedula','cedula'],['Parentesco','parentesco'],['Primer Nombre','primerNombre'],['Segundo Nombre','segundoNombre'],
+    ['Primer Apellido','primerApellido'],['Segundo Apellido','segundoApellido'],['Estado Civil','estadoCivil'],['Sexo','sexo'],
+    ['Fecha de Nacimiento','fechaNacimiento'],['Extranjero','extranjero'],['Año de Ingreso al País','anoIngresoPais'],['Correo Electrónico','correoElectronico'],
+    ['N° TELEFONICO','nroTelefonico'],['Grado Instrucción','gradoInstruccion'],['Estudia','estudia'],['Enfermedad que padece','enfermedadQuePadece'],
+    ['Institución','institucion'],['Clasificación de Ingreso','clasificacionIngreso'],['Ocupación','ocupacion'],['Practica algún deporte','practicaDeporte'],
+    ['Pertenece a alguna misión','perteneceMision'],['Inscrito en el FAOV/FAVV','inscritoFAOVFAVV'],['Clasificación de la Familia','clasificacionFamilia'],
+    ['CODIGO DEL CARNET DE LA PATRIA','codigoCarnetPatria'],['SERIAL DEL CARNET DE LA PATRIA','serialCarnetPatria'],['INCIDENCIAS','incidencias'],
+    ['GRADO O CARRERA QUE CURSA','carreraCursa'],['DEPORTE QUE PRACTICA','deporteCual'],['TOMA MEDICAMENTOS','tomaMedicamentos'],['MEDICAMENTOS','medicamentosCuales'],['TORRE / SOCIO PRODUCTIVO','torreSocio']
+  ];
+
+  /* ============ Utilidades ============ */
+  const $ = (s, r=document) => r.querySelector(s);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const rd = (k, f) => { try { const v = JSON.parse(ls(k)); return v ?? f; } catch { return f; } };
+  const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { toast('No se pudo guardar en este navegador'); } };
+
+  function edad(f) {
+    if (!f) return null;
+    const n = new Date(f + 'T00:00:00'), h = new Date();
+    if (isNaN(n)) return null;
+    let e = h.getFullYear() - n.getFullYear();
+    if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) e--;
+    return e >= 0 ? e : null;
+  }
+  const nombreDe = m => [m.primerNombre, m.segundoNombre, m.primerApellido, m.segundoApellido].filter(Boolean).join(' ') || m.nombre || 'Sin nombre';
+  const esJefe = m => /jefe/i.test(m.parentesco || '');
+  const tiene = v => v && !/^(ninguna?|no|-|—)$/i.test(String(v).trim());
+
+  function ocultar(v) {
+    v = String(v ?? '');
+    if (!v) return '—';
+    return v.length <= 4 ? '••••' : v.slice(0, 2) + '•'.repeat(Math.min(8, v.length - 4)) + v.slice(-2);
+  }
+  const ver = (k, v) => (mask && SENSIBLES.includes(k)) ? ocultar(v) : (v || '—');
+
+  let toastT;
+  function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2400); }
+
+  /* ============ Estado ============ */
+  let grupos = [];
+  let modo = 'real';
+  let mask = true;
+  let abiertos = new Set();
+  let filtroCedula = null;      // búsqueda por cédula del jefe de familia: { q, ids, nota }
+  const key = () => modo === 'demo' ? KEY_DEMO : KEY_REAL;
+
+  function normalizar(g) {
+    g.id = g.id || uid();
+    g.necesidades = g.necesidades || [];
+    g.torreSocio = g.torreSocio || '';
+    g.miembros = (g.miembros || []).map(m => {
+      const n = { ...DEFAULTS, ...m, id: m.id || uid() };
+      if (m.cedulado === undefined) n.cedulado = m.cedula ? 'Sí' : 'No';
+      if (m.padeceEnfermedad === undefined) n.padeceEnfermedad = tiene(m.enfermedadQuePadece) ? 'Sí' : 'No';
+      return n;
+    });
+    return g;
+  }
+  /* ============ Seguridad: contraseña, cifrado, recuperación y bloqueo ============ */
+  /*  Los datos se cifran con una clave maestra aleatoria (AES-256).
+      Esa clave se guarda "envuelta" dos veces: con la contraseña y con un código de recuperación.
+      Así se puede cambiar la contraseña, o recuperarla con el código, sin perder los datos. */
+  const KEY_SEG = 'vm_seg';
+  const ITER = 250000, INACTIVIDAD_MS = 10 * 60 * 1000;
+  const subtle = (typeof crypto !== 'undefined' && crypto.subtle) ? crypto.subtle : null;
+  let claveSesion = null, dekRaw = null, bloqueada = true, ultimaActividad = Date.now(), fallos = 0, bloqueoHasta = 0, codigoMostrado = null;
+  const b64 = buf => { const u = new Uint8Array(buf); let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
+  const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  async function derivar(clave, salt, iter) {
+    const base = await subtle.importKey('raw', new TextEncoder().encode(clave), 'PBKDF2', false, ['deriveKey']);
+    return subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function cifrar(k, texto) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(texto));
+    return { iv: b64(iv), ct: b64(ct) };
+  }
+  async function descifrar(k, o) { return new TextDecoder().decode(await subtle.decrypt({ name: 'AES-GCM', iv: unb64(o.iv) }, k, unb64(o.ct))); }
+  const importarDEK = raw => subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+  const envolver = async (secreto, salt, iter, raw) => cifrar(await derivar(secreto, salt, iter), b64(raw));
+  const desenvolver = async (secreto, salt, iter, w) => unb64(await descifrar(await derivar(secreto, salt, iter), w));   // lanza error si el secreto es incorrecto
+  const ALFA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const nuevoCodigo = () => { const u = crypto.getRandomValues(new Uint8Array(20)); let t = ''; for (const x of u) t += ALFA[x % 32]; return t.match(/.{4}/g).join('-'); };
+  const normCodigo = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const leerSeg = () => rd(KEY_SEG, null);
+
+  async function construirSeg(pw, pista) {
+    const raw = crypto.getRandomValues(new Uint8Array(32));
+    const salt = crypto.getRandomValues(new Uint8Array(16)), recSalt = crypto.getRandomValues(new Uint8Array(16));
+    const codigo = nuevoCodigo();
+    const seg = { v: 2, iter: ITER, salt: b64(salt), wrapPw: await envolver(pw, salt, ITER, raw),
+      recSalt: b64(recSalt), recWrap: await envolver(normCodigo(codigo), recSalt, ITER, raw), pista: String(pista || '').slice(0, 80) };
+    return { seg, codigo, raw };
+  }
+  async function crearClave(pw, pista) {
+    const { seg, codigo, raw } = await construirSeg(pw, pista);
+    wrSeg(seg);
+    dekRaw = raw; claveSesion = await importarDEK(raw);
+    const previos = rd(KEY_REAL, null);                       // datos reales de versiones anteriores (sin cifrar)
+    if (Array.isArray(previos)) wr(KEY_REAL, await cifrar(claveSesion, JSON.stringify(previos)));
+    return codigo;
+  }
+  async function abrirConClave(pw) {
+    const seg = leerSeg();
+    try {
+      if (seg.v === 2) { const raw = await desenvolver(pw, unb64(seg.salt), seg.iter, seg.wrapPw); dekRaw = raw; claveSesion = await importarDEK(raw); return true; }
+      const k = await derivar(pw, unb64(seg.salt), seg.iter);       // versión 1: la clave sale directamente de la contraseña
+      if ((await descifrar(k, seg.check)) !== 'villa-maury-ok') return false;
+      claveSesion = k; dekRaw = null; return true;
+    } catch { return false; }
+  }
+  async function migrarAV2(pw) {                                // pasa una protección v1 al esquema con código de recuperación
+    const real = await leerGrupos(KEY_REAL);
+    const { seg, codigo, raw } = await construirSeg(pw, '');
+    wrSeg(seg);
+    dekRaw = raw; claveSesion = await importarDEK(raw);
+    if (ls(KEY_REAL) !== null) wr(KEY_REAL, await cifrar(claveSesion, JSON.stringify(real)));
+    return codigo;
+  }
+  async function claveCorrecta(pw) {
+    const seg = leerSeg(); if (!seg || seg.v !== 2) return false;
+    try { await desenvolver(pw, unb64(seg.salt), seg.iter, seg.wrapPw); return true; } catch { return false; }
+  }
+
+  async function leerGrupos(k) {
+    const raw = rd(k, null);
+    if (!raw) return [];
+    if (Array.isArray(raw)) return raw;                       // formato antiguo sin cifrar
+    if (raw.ct) { if (!claveSesion) throw new Error('Programa bloqueado'); return JSON.parse(await descifrar(claveSesion, raw)); }
+    return [];
+  }
+  let cola = Promise.resolve();
+  function guardar() { if (key() === KEY_REAL) rastrear(); return persistir(); }
+  function persistir() {
+    const k = key(), snap = JSON.stringify(grupos), kk = claveSesion;
+    if (k === KEY_REAL && subtle && !kk) return cola;           // bloqueado: nunca escribir sin cifrar
+    cola = cola.then(async () => { if (k === KEY_REAL && kk) wr(k, await cifrar(kk, snap)); else wr(k, JSON.parse(snap)); })
+      .catch(() => toast('No se pudo guardar'));
+    return cola;
+  }
+  async function cargar() {
+    filtroCedula = null; grupos = (await leerGrupos(key())).map(normalizar);
+    SYNC.vistos = key() === KEY_REAL ? new Map(grupos.map(g => [g.id, hashG(g)])) : new Map();
+    syncRefrescar();                                           // enciende o apaga la sincronización según el modo
+  }
+
+  async function iniciarDatos() {
+    modo = ls(KEY_MODO) || (ls(KEY_REAL) ? 'real' : 'demo');
+    const m = ls(KEY_MASK);
+    mask = m === null ? true : m === '1';
+    try { await cargar(); } catch { toast('No se pudieron leer los datos'); grupos = []; }
+    if (modo === 'demo' && grupos.length === 0) { grupos = demoData(); guardar(); }
+    abiertos.clear(); renderTodo(); renderProyecto();
+  }
+
+  /* ============ Código QR (sin librerías) ============ */
+  function qrMatriz(texto) {
+    const datos = [...new TextEncoder().encode(texto)];
+    const EC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], NB = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];   // ECC M, versiones 1-10
+    const crudo = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r >> 3; };
+    let ver = 1; while (ver <= 10 && 4 + (ver < 10 ? 8 : 16) + 8 * datos.length > (crudo(ver) - EC[ver] * NB[ver]) * 8) ver++;
+    if (ver > 10) throw new Error('enlace demasiado largo');
+    const nd = crudo(ver) - EC[ver] * NB[ver], bits = [];
+    const put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >>> i) & 1); };
+    put(4, 4); put(datos.length, ver < 10 ? 8 : 16); datos.forEach(b => put(b, 8));
+    put(0, Math.min(4, nd * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+    for (let pad = 0xEC; cw.length < nd; pad ^= 0xEC ^ 0x11) cw.push(pad);
+    const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+    const rs = (d, n) => { const div = new Array(n).fill(0); div[n - 1] = 1; let raiz = 1; for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) { div[j] = mul(div[j], raiz); if (j + 1 < n) div[j] ^= div[j + 1]; } raiz = mul(raiz, 2); }
+      const r = new Array(n).fill(0); for (const b of d) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); } return r; };
+    const total = crudo(ver), nb = NB[ver], el = EC[ver], cortos = nb - total % nb, lc = Math.floor(total / nb), bl = []; let k = 0;
+    for (let i = 0; i < nb; i++) { const d = cw.slice(k, k + lc - el + (i < cortos ? 0 : 1)); k += d.length; const e = rs(d, el); if (i < cortos) d.push(0); bl.push(d.concat(e)); }
+    const fin = []; for (let i = 0; i < bl[0].length; i++) bl.forEach((b, j) => { if (i !== lc - el || j >= cortos) fin.push(b[i]); });
+    const n = ver * 4 + 17, m = Array.from({ length: n }, () => new Array(n).fill(false)), fn = Array.from({ length: n }, () => new Array(n).fill(false));
+    const set = (x, y, v) => { m[y][x] = v; fn[y][x] = true; };
+    for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    const buscador = (x, y) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)), xx = x + dx, yy = y + dy; if (xx >= 0 && xx < n && yy >= 0 && yy < n) set(xx, yy, d !== 2 && d !== 4); } };
+    buscador(3, 3); buscador(n - 4, 3); buscador(3, n - 4);
+    if (ver > 1) { const na = Math.floor(ver / 7) + 2, paso = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2, pos = [6]; for (let p = n - 7; pos.length < na; p -= paso) pos.splice(1, 0, p);
+      for (let i = 0; i < na; i++) for (let j = 0; j < na; j++) { if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(pos[i] + dx, pos[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); } }
+    const formato = mask => { const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((d << 10) | r) ^ 0x5412, bit = i => ((b >>> i) & 1) !== 0;
+      for (let i = 0; i <= 5; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(i)); set(8, n - 8, true); };
+    formato(0);
+    if (ver >= 7) { let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = (ver << 12) | r; for (let i = 0; i < 18; i++) { const c = ((b >>> i) & 1) !== 0, a = n - 11 + i % 3, q = Math.floor(i / 3); set(a, q, c); set(q, a, c); } }
+    let idx = 0;
+    for (let der = n - 1; der >= 1; der -= 2) { if (der === 6) der = 5; for (let v = 0; v < n; v++) for (let j = 0; j < 2; j++) { const x = der - j, y = ((der + 1) & 2) === 0 ? n - 1 - v : v; if (!fn[y][x] && idx < fin.length * 8) { m[y][x] = ((fin[idx >>> 3] >>> (7 - (idx & 7))) & 1) !== 0; idx++; } } }
+    const mascara = (mk, mat) => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { if (fn[y][x]) continue;
+      const inv = [(x + y) % 2 === 0, y % 2 === 0, x % 3 === 0, (x + y) % 3 === 0, (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, x * y % 2 + x * y % 3 === 0, (x * y % 2 + x * y % 3) % 2 === 0, ((x + y) % 2 + x * y % 3) % 2 === 0][mk]; if (inv) mat[y][x] = !mat[y][x]; } };
+    const penal = mat => { let p = 0;
+      const lineas = [mat, mat[0].map((_, x) => mat.map(f => f[x]))];
+      for (const L of lineas) for (const f of L) { let run = 1; for (let i = 1; i <= n; i++) { if (i < n && f[i] === f[i - 1]) run++; else { if (run >= 5) p += run - 2; run = 1; } }
+        const s = f.map(c => c ? 1 : 0).join(''); for (const pat of ['00001011101', '10111010000']) { let q = -1; while ((q = s.indexOf(pat, q + 1)) >= 0) p += 40; } }
+      for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) if (mat[y][x] === mat[y][x + 1] && mat[y][x] === mat[y + 1][x] && mat[y][x] === mat[y + 1][x + 1]) p += 3;
+      let osc = 0; for (const f of mat) for (const c of f) if (c) osc++; p += Math.floor(Math.abs(osc * 20 - n * n * 10) / (n * n)) * 10; return p; };
+    let mejor = null, pm = 1e9;
+    for (let mk = 0; mk < 8; mk++) { const c = m.map(f => f.slice()); mascara(mk, c); const pp = penal(c); if (pp < pm) { pm = pp; mejor = [mk, c]; } }
+    const fin2 = mejor[1]; const bk = m; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) bk[y][x] = fin2[y][x];
+    formato(mejor[0]); return { n, m };   // los bits de formato se redibujan sobre la máscara elegida
+  }
+  function qrSVG(texto, px = 240) {
+    const { n, m } = qrMatriz(texto), q = 4; let d = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m[y][x]) d += `M${x + q} ${y + q}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" width="${px}" height="${px}" shape-rendering="crispEdges" role="img" aria-label="Código QR del enlace"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  }
+
+  /* ============ Sincronización en tiempo real (opcional) ============ */
+  /*  Cada grupo familiar es un registro con marca de tiempo (_t). El programa envía al servidor SOLO los registros
+      que cambiaron, ya cifrados con la clave del programa, y recibe los de los demás por una conexión abierta (SSE).
+      Gana el cambio más reciente de cada grupo; las eliminaciones viajan como "lápidas" para que no reaparezcan. */
+  const KEY_SYNC = 'vm_sync', KEY_TOMBS = 'vm_tombs', KEY_PROY_T = 'vm_proyecto_t', KEY_PROY_P = 'vm_proyecto_p';
+  const VM_URL = String(window.VM_SERVIDOR || '').replace(/\/+$/, '');   // dirección incluida en la copia que se comparte por correo
+  const SYNC = { cfg: rd(KEY_SYNC, {}), es: null, estado: 'apagada', conectados: 0, vistos: new Map(), cola: Promise.resolve(), espera: [], timer: null,
+    sondeado: false, huboError: false, preguntando: false, segSrv: null, ultimoOk: 0, cid: String(Math.floor(Math.random() * 1e9) + 1) };
+  const hashG = g => { const r = { ...g }; delete r._t; delete r._p; return JSON.stringify(r); };
+  const leerTombs = () => rd(KEY_TOMBS, {});
+  const urlSync = () => String((SYNC.cfg && SYNC.cfg.url) || '').replace(/\/+$/, '');
+  const syncActivo = () => !!(urlSync() && subtle && claveSesion && dekRaw && !bloqueada && modo === 'real' && (leerSeg() || {}).v === 2);
+  const fpDe = async raw => b64(await subtle.digest('SHA-256', raw)).slice(0, 22);
+  async function rawDeSeg(seg, secreto) {                       // abre la clave maestra con la contraseña o con el código de recuperación
+    try { return await desenvolver(secreto, unb64(seg.salt), seg.iter, seg.wrapPw); }
+    catch { return await desenvolver(normCodigo(secreto), unb64(seg.recSalt), seg.iter, seg.recWrap); }
+  }
+  function wrSeg(seg) {                                         // guarda la protección y la comparte con los demás equipos
+    seg.t = Date.now(); wr(KEY_SEG, seg);
+    if (syncActivo()) SYNC.cola = SYNC.cola.then(async () => { await syncPut('/api/seg', { ...seg, fp: await fpDe(dekRaw) }); }).catch(() => {});
+  }
+
+  function syncUI(est) {
+    SYNC.estado = est;
+    const n = SYNC.conectados, hora = SYNC.ultimoOk ? new Date(SYNC.ultimoOk).toLocaleTimeString('es-VE') : '';
+    const corto = { apagada: 'Sincronización: apagada', conectando: 'Sincronizando…', ok: '● En línea' + (n > 1 ? ` · ${n} equipos` : ''), error: '○ Sin conexión', clave: '⚠ Clave del servidor', 'otra-clave': '⚠ Otra clave' }[est];
+    const largo = {
+      apagada: 'Apagada: los datos se guardan solo en este equipo. Pulse “Configurar servidor” para conectar.',
+      conectando: 'Conectando con ' + urlSync() + '…',
+      ok: `Conectado a ${urlSync()}${n > 1 ? ` (${n} equipos en línea)` : ''}. Los cambios de cualquier equipo aparecen aquí al instante.${hora ? ' Última sincronización: ' + hora + '.' : ''}`,
+      error: 'Sin conexión con el servidor. Puede seguir trabajando: los cambios se guardan aquí y se enviarán solos al reconectar.',
+      clave: 'El servidor pide una clave de acceso o no aceptó la que se escribió. Vuelva a “Configurar servidor”.',
+      'otra-clave': 'El servidor tiene datos protegidos con otra clave. Escriba la contraseña de ese registro para unir este equipo.'
+    }[est];
+    const chip = $('#swSync'); if (chip) { chip.textContent = corto; chip.setAttribute('aria-pressed', est === 'ok'); }
+    const card = $('#syncEstado'); if (card) card.textContent = largo;
+    pintarCompartir();
+  }
+  const enlaceCompartir = () => { const u = urlSync(); return u ? u + '/' : ''; };
+  function pintarCompartir() {
+    const box = $('#compartirBox'); if (!box) return;
+    const u = enlaceCompartir();
+    if (!u) { box.innerHTML = '<p class="nota"><b>Enlace y código QR:</b> aparecerán aquí en cuanto conecte el servidor (botón “Configurar servidor”). Sin servidor, la sincronización no puede encenderse.</p>'; return; }
+    let svg = ''; try { svg = qrSVG(u, 220); } catch { /* enlace muy largo */ }
+    const local = /^http:\/\/(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(u);
+    box.innerHTML = `<div class="compartir"><h4>Enlace y código QR para los demás usuarios</h4>
+      <p class="meta">Pueden abrir este enlace (o escanear el código con el celular) y escribir la contraseña del registro. No tienen que instalar ni configurar nada.</p>
+      <div class="qrfila"><div class="qrimg">${svg}</div><div>
+        <input class="enlacebox" id="enlaceTxt" readonly value="${esc(u)}" aria-label="Enlace para compartir">
+        <div class="acciones"><button class="btn sm" data-a="enlace-copiar">Copiar enlace</button><button class="btn sec sm" data-a="enlace-correo">Enviar por correo</button><button class="btn sec sm" data-a="qr-descargar">Descargar QR</button></div></div></div>
+      ${local ? '<p class="nota">⚠ Esta dirección solo funciona <b>dentro de la misma red (Wi-Fi)</b>. Para personas en otros lugares, el servidor debe estar publicado en internet con una dirección https.</p>' : ''}
+      ${SYNC.cfg.tok ? '<p class="nota">El servidor tiene clave de acceso: quien abra el enlace deberá escribirla también (envíela por otro medio).</p>' : ''}</div>`;
+  }
+  async function sfetch(ruta, opt = {}) {
+    const c = new AbortController(), to = setTimeout(() => c.abort(), opt.timeout || 12000);
+    const h = { 'Content-Type': 'application/json', 'X-Cliente': SYNC.cid }; if (SYNC.cfg.tok) h['X-Token'] = SYNC.cfg.tok;
+    try { return await fetch(urlSync() + ruta, { ...opt, headers: h, signal: c.signal, cache: 'no-store' }); } finally { clearTimeout(to); }
+  }
+  async function syncPut(ruta, cuerpo) {                        // 'ok' | 'viejo' (el servidor ya tiene algo más reciente) | 'fallo'
+    try {
+      const r = await sfetch(ruta, { method: 'PUT', body: JSON.stringify(cuerpo) });
+      if (r.ok) return 'ok'; if (r.status === 409) return 'viejo';
+      if (r.status === 401) syncUI('clave');
+      return 'fallo';
+    } catch { syncUI('error'); return 'fallo'; }
+  }
+
+  /* --- Detectar cambios locales --- */
+  function rastrear() {
+    const ahora = Date.now(), ids = new Set();
+    for (const g of grupos) {
+      ids.add(g.id); const h = hashG(g);
+      if (SYNC.vistos.get(g.id) !== h) { g._t = Math.max(ahora, (g._t || 0) + 1); SYNC.vistos.set(g.id, h); }
+    }
+    let tombs = null;
+    for (const id of [...SYNC.vistos.keys()]) if (!ids.has(id)) { SYNC.vistos.delete(id); tombs = tombs || leerTombs(); tombs[id] = { t: ahora, p: 0 }; }
+    if (tombs) wr(KEY_TOMBS, tombs);
+    programarEnvio();
+  }
+  function syncProyecto() { wr(KEY_PROY_T, Date.now()); programarEnvio(); }
+  function programarEnvio() {
+    if (!syncActivo()) return;
+    clearTimeout(SYNC.timer);
+    SYNC.timer = setTimeout(() => { SYNC.cola = SYNC.cola.then(async () => { if (await enviarPendientes() === false) SYNC.timer = setTimeout(programarEnvio, 8000); }).catch(() => {}); }, 350);
+  }
+  async function enviarPendientes() {                           // devuelve false si algo no se pudo enviar
+    if (!syncActivo()) return true;
+    let tocado = false, fallo = false, reconciliar = false;
+    for (const g of grupos.slice()) {
+      if ((g._t || 0) <= (g._p || 0)) continue;
+      const t = g._t, c = await cifrar(claveSesion, JSON.stringify(g)), r = await syncPut('/api/item/' + g.id, { t, iv: c.iv, ct: c.ct });
+      if (r === 'fallo') { fallo = true; break; }
+      if (r === 'viejo') reconciliar = true;
+      if (g._t === t) g._p = t; tocado = true;
+    }
+    if (!fallo) {
+      const tombs = leerTombs(); let cambioT = false;
+      for (const id of Object.keys(tombs)) {
+        const x = tombs[id]; if (x.t <= x.p) continue;
+        const r = await syncPut('/api/item/' + id, { t: x.t, del: true });
+        if (r === 'fallo') { fallo = true; break; }
+        if (r === 'viejo') reconciliar = true;
+        x.p = x.t; cambioT = true;
+      }
+      if (cambioT) wr(KEY_TOMBS, tombs);
+    }
+    if (!fallo) {
+      const pt = rd(KEY_PROY_T, 0), pp = rd(KEY_PROY_P, 0);
+      if (pt > pp) {
+        const c = await cifrar(claveSesion, JSON.stringify(rd(KEY_PROY, {}))), r = await syncPut('/api/item/__proyecto', { t: pt, iv: c.iv, ct: c.ct });
+        if (r === 'fallo') fallo = true; else { wr(KEY_PROY_P, pt); if (r === 'viejo') reconciliar = true; }
+      }
+    }
+    if (tocado) await persistir();
+    if (reconciliar) setTimeout(sincronizarTodo, 50);
+    if (!fallo && SYNC.estado !== 'ok') syncUI('ok');
+    if (!fallo) SYNC.ultimoOk = Date.now();
+    return !fallo;
+  }
+
+  /* --- Recibir cambios de otros equipos --- */
+  async function aplicarRemoto(id, rec) {
+    if (id === '__proyecto') {
+      if (rec.del || rec.t <= rd(KEY_PROY_T, 0)) return false;
+      wr(KEY_PROY, JSON.parse(await descifrar(claveSesion, rec))); wr(KEY_PROY_T, rec.t); wr(KEY_PROY_P, rec.t); renderProyecto(); return false;
+    }
+    const tombs = leerTombs(), loc = grupos.find(g => g.id === id);
+    const tl = loc ? (loc._t || 0) : ((tombs[id] || {}).t || 0);
+    if (rec.t <= tl) return false;                              // lo local es igual o más reciente
+    if (rec.del) {
+      if (loc) grupos = grupos.filter(x => x !== loc);
+      SYNC.vistos.delete(id); tombs[id] = { t: rec.t, p: rec.t }; wr(KEY_TOMBS, tombs); return true;
+    }
+    const g = normalizar(JSON.parse(await descifrar(claveSesion, rec))); g._t = rec.t; g._p = rec.t;
+    if (loc) grupos[grupos.indexOf(loc)] = g; else grupos.push(g);
+    SYNC.vistos.set(id, hashG(g));
+    if (tombs[id]) { delete tombs[id]; wr(KEY_TOMBS, tombs); }
+    return true;
+  }
+  async function procesarLote() {
+    if (!syncActivo() || !SYNC.espera.length) return;
+    if ($('#dlg').open) return;                                 // no cambiar datos mientras alguien edita un formulario; se aplica al cerrarlo
+    const lote = SYNC.espera.splice(0); let cambio = false;
+    for (const [id, rec] of lote) { try { if (await aplicarRemoto(id, rec)) cambio = true; } catch { /* registro ilegible: se ignora */ } }
+    if (cambio) { await persistir(); renderTodo(); }
+  }
+  const procesarRemotos = () => (SYNC.cola = SYNC.cola.then(procesarLote).catch(() => {}));
+  async function recibirSeg(s) {
+    if (!syncActivo()) return;
+    if (s.fp !== await fpDe(dekRaw)) { syncUI('otra-clave'); return; }
+    if ((s.t || 0) > ((leerSeg() || {}).t || 0)) { wr(KEY_SEG, s); toast('La contraseña se cambió desde otro equipo'); }
+  }
+
+  /* --- Conexión --- */
+  function syncParar() {
+    if (SYNC.es) { SYNC.es.close(); SYNC.es = null; }
+    clearTimeout(SYNC.timer); SYNC.espera = []; SYNC.conectados = 0; SYNC.huboError = false; syncUI('apagada');
+  }
+  function conectarSSE() {
+    if (SYNC.es) SYNC.es.close();
+    const es = new EventSource(urlSync() + '/api/eventos?cid=' + SYNC.cid + (SYNC.cfg.tok ? '&tok=' + encodeURIComponent(SYNC.cfg.tok) : ''));
+    SYNC.es = es;
+    es.onopen = () => { if (SYNC.huboError) { SYNC.huboError = false; sincronizarTodo(); } };
+    es.onerror = () => {
+      SYNC.huboError = true; syncUI('error');
+      if (es.readyState === 2) setTimeout(() => { if (SYNC.es === es && syncActivo()) conectarSSE(); }, 5000);   // cerrada por el navegador: reintento manual
+    };
+    es.addEventListener('item', ev => { try { const d = JSON.parse(ev.data); SYNC.espera.push([d.id, d.rec]); procesarRemotos(); } catch { /* mensaje inválido */ } });
+    es.addEventListener('seg', ev => { try { recibirSeg(JSON.parse(ev.data)); } catch { /* mensaje inválido */ } });
+    es.addEventListener('presencia', ev => { try { SYNC.conectados = JSON.parse(ev.data).conectados; if (SYNC.estado === 'ok') syncUI('ok'); } catch { /* mensaje inválido */ } });
+  }
+  async function syncRefrescar() {
+    if (SYNC.es) { SYNC.es.close(); SYNC.es = null; }
+    if (modo !== 'real' || !subtle || !claveSesion) { syncUI('apagada'); return; }
+    if (!urlSync() && enWeb && !SYNC.sondeado) {                // si la página la sirve el servidor de Villa Maury, se conecta sola
+      SYNC.sondeado = true;
+      try { const j = await (await fetch('/api/ping', { cache: 'no-store' })).json(); if (j && j.app === 'villa-maury-sync') { SYNC.cfg = { ...SYNC.cfg, url: location.origin }; wr(KEY_SYNC, SYNC.cfg); } } catch { /* no hay servidor aquí */ }
+    }
+    if (!urlSync() && VM_URL) { SYNC.cfg = { ...SYNC.cfg, url: VM_URL }; wr(KEY_SYNC, SYNC.cfg); }
+    if (!syncActivo()) { syncUI('apagada'); return; }
+    syncUI('conectando'); conectarSSE(); await sincronizarTodo();
+  }
+  function sincronizarTodo() {
+    SYNC.cola = SYNC.cola.then(async () => {
+      if (!syncActivo()) return;
+      let est;
+      try { const r = await sfetch('/api/estado'); if (r.status === 401) { syncUI('clave'); return; } if (!r.ok) throw 0; est = await r.json(); }
+      catch { syncUI('error'); return; }
+      const seg = leerSeg(), fp = await fpDe(dekRaw);
+      if (!est.seg) { if (await syncPut('/api/seg', { ...seg, fp }) !== 'ok') { syncUI('error'); return; } }
+      else if (est.seg.fp !== fp) { SYNC.segSrv = est.seg; syncUI('otra-clave'); ofrecerUnirse(); return; }
+      else if ((est.seg.t || 0) > (seg.t || 0)) wr(KEY_SEG, est.seg);
+      else if ((seg.t || 0) > (est.seg.t || 0)) await syncPut('/api/seg', { ...seg, fp });
+
+      const items = est.items || {}, tombs = leerTombs();
+      for (const g of grupos) if (!g._t) g._t = Date.now();                       // grupos anteriores a la sincronización
+      for (const [id, rec] of Object.entries(items)) SYNC.espera.push([id, rec]);
+      for (const g of grupos) { const r = items[g.id]; if (!r || g._t > r.t) g._p = r ? r.t : 0; }   // lo que el servidor no tiene, o tiene más viejo, se enviará
+      for (const id of Object.keys(tombs)) { const r = items[id]; if (!r || tombs[id].t > r.t) tombs[id].p = r ? r.t : 0; }
+      wr(KEY_TOMBS, tombs);
+      if (!items.__proyecto && rd(KEY_PROY_T, 0) === 0 && Object.keys(rd(KEY_PROY, {})).length) wr(KEY_PROY_T, Date.now());
+      await procesarLote();
+      await enviarPendientes();
+      await persistir();
+      if (SYNC.estado !== 'clave') { SYNC.ultimoOk = Date.now(); syncUI('ok'); }
+    }).catch(() => syncUI('error'));
+    return SYNC.cola;
+  }
+  async function ofrecerUnirse() {
+    if (SYNC.preguntando) return; SYNC.preguntando = true;
+    try {
+      const pw = await pedirClave('Unir este equipo a los datos del servidor', 'El servidor ya tiene datos protegidos con otra clave (de otro equipo). Escriba la contraseña de ese registro (o su código de recuperación). Los datos de este equipo se conservan y se fusionan.');
+      if (pw === null) return;
+      let raw; try { raw = await rawDeSeg(SYNC.segSrv, pw); } catch { toast('Contraseña o código incorrecto'); return; }
+      dekRaw = raw; claveSesion = await importarDEK(raw); wr(KEY_SEG, SYNC.segSrv);
+      await persistir(); toast('Equipo unido al registro del servidor'); syncRefrescar();
+    } finally { SYNC.preguntando = false; }
+  }
+  function syncConfig() {
+    if (!subtle) { toast('La sincronización necesita el cifrado (use https, localhost o abra el archivo directamente)'); return; }
+    if (modo !== 'real') { toast('Cambie a “Modo datos reales” para configurar la sincronización'); return; }
+    if (!claveSesion || (leerSeg() || {}).v !== 2) { toast('Cierre el programa y entre de nuevo con su contraseña para activar la sincronización'); return; }
+    abrirDialogo('Sincronización en tiempo real', `<p class="meta">Escriba la dirección del servidor de Villa Maury (por ejemplo https://villamaury.onrender.com o http://192.168.1.10:3000). Déjela vacía para desconectar.</p>
+      <label class="fld">Dirección del servidor<input name="url" inputmode="url" autocomplete="off" placeholder="https://…" value="${esc(urlSync())}"></label>
+      <label class="fld">Clave de acceso del servidor (solo si el servidor la exige)<input name="tok" type="password" autocomplete="off" value="${esc(SYNC.cfg.tok || '')}"></label>`, async d => {
+      let u = String(d.url || '').trim().replace(/\/+$/, '');
+      if (u && !/^https?:\/\//i.test(u)) u = 'http://' + u;
+      if (u) {
+        let ok = false;
+        try { const j = await (await fetch(u + '/api/ping', { cache: 'no-store' })).json(); ok = j && j.app === 'villa-maury-sync'; } catch { /* sin respuesta */ }
+        if (!ok) throw new Error(location.protocol === 'https:' && u.startsWith('http:') ? 'El navegador bloquea direcciones http desde una página https: use una dirección https' : 'No se pudo conectar con esa dirección');
+      }
+      SYNC.cfg = { url: u, tok: d.tok || '' }; wr(KEY_SYNC, SYNC.cfg);
+      setTimeout(syncRefrescar, 50); toast(u ? 'Conectando con el servidor…' : 'Sincronización desconectada');
+    }, 'Conectar');
+  }
+  function pantallaUnirse() {
+    pintarBloqueo(`<h2>Conectar con otro equipo</h2>
+      <p class="meta">Escriba la dirección del servidor y la contraseña (o el código de recuperación) del registro que ya existe. Los datos se descargan cifrados y se abren aquí.</p>
+      <form id="fUnirse">
+        <label class="fld">Dirección del servidor<input name="url" required inputmode="url" autocomplete="off" placeholder="https://…" value="${esc(urlSync() || VM_URL)}"></label>
+        <label class="fld">Clave de acceso del servidor (solo si la exige)<input name="tok" type="password" autocomplete="off"></label>
+        <label class="fld">Contraseña del registro (o código de recuperación)<input name="pw" type="password" required autocomplete="off"></label>
+        <div class="error" id="eBloq" role="alert"></div>
+        <button class="btn" type="submit">Conectar y entrar</button>
+      </form>
+      <label class="chk"><input type="checkbox" class="verpw"> Mostrar lo que escribo</label>
+      <p class="nota">Si es la primera vez que usa Villa Maury en este equipo, use la contraseña que le dio quien le envió el enlace. <button type="button" class="enlace" data-a="crear-propio">Crear un registro nuevo e independiente</button></p>
+      <p class="nota"><button type="button" class="enlace" data-a="volver-bloqueo">Volver</button></p>`);
+  }
+  document.addEventListener('change', e => { if (e.target.classList && e.target.classList.contains('verpw')) overlay().querySelectorAll('input[type=password]').forEach(i => { i.type = e.target.checked ? 'text' : 'password'; }); });
+  document.addEventListener('submit', async e => {
+    const f = e.target; if (f.id !== 'fUnirse') return;
+    e.preventDefault();
+    const err = $('#eBloq'), btn = f.querySelector('button[type=submit]'); err.textContent = ''; btn.disabled = true;
+    try {
+      let u = f.url.value.trim().replace(/\/+$/, ''); if (!/^https?:\/\//i.test(u)) u = 'http://' + u;
+      let r; try { r = await fetch(u + '/api/estado', { cache: 'no-store', headers: f.tok.value ? { 'X-Token': f.tok.value } : {} }); } catch { throw 'No se pudo conectar con el servidor (¿dirección correcta?, ¿misma red?, ¿https?)'; }
+      if (r.status === 401) throw 'La clave de acceso del servidor no es correcta';
+      if (!r.ok) throw 'Esa dirección no es un servidor de Villa Maury';
+      const est = await r.json();
+      if (!est.seg) throw 'El servidor todavía no tiene datos. Primero conecte el equipo principal desde Ficha del proyecto → Sincronización.';
+      let raw; try { raw = await rawDeSeg(est.seg, f.pw.value); } catch { throw 'Contraseña o código de recuperación incorrecto'; }
+      SYNC.cfg = { url: u, tok: f.tok.value }; wr(KEY_SYNC, SYNC.cfg); wr(KEY_SEG, est.seg);
+      dekRaw = raw; claveSesion = await importarDEK(raw); lsSet(KEY_MODO, 'real');
+      await entrar();
+    } catch (x) { err.textContent = typeof x === 'string' ? x : 'No se pudo conectar'; btn.disabled = false; }
+  });
+  $('#dlg').addEventListener('close', () => { procesarRemotos(); });
+  window.addEventListener('online', () => { if (syncActivo()) sincronizarTodo(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && syncActivo() && Date.now() - SYNC.ultimoOk > 15000) sincronizarTodo(); });
+
+  /* ----- Pantallas de bloqueo ----- */
+  const overlay = () => $('#bloqueo');
+  function pintarBloqueo(html) {
+    const botonSalir = /class="codigo"/.test(html) ? '' : '<p style="margin:14px 0 0"><button type="button" class="btn sec" data-a="salir">Salir del programa</button></p>';
+    overlay().innerHTML = `<div class="caja">${html}${botonSalir}</div>`;
+    overlay().hidden = false;
+    document.documentElement.classList.add('bloqueado');
+    const i = overlay().querySelector('input:not([type=checkbox])'); if (i) setTimeout(() => i.focus(), 50);
+  }
+  const hojaCodigo = codigo => `VILLA MAURY - REGISTRO DE GRUPOS FAMILIARES\nCódigo de recuperación: ${codigo}\nFecha: ${new Date().toLocaleDateString('es-VE')}\n\nGuarde esta hoja en un lugar seguro y no la comparta.\nPermite crear una contraseña nueva si olvida la actual, sin perder los datos.\nSi pierde la contraseña y este código, los datos reales no se pueden recuperar.\n`;
+  async function copiarTexto(t) {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { /* sin portapapeles */ } ta.remove(); return ok; }
+  }
+  function pantallaCodigo(codigo) {
+    codigoMostrado = codigo;
+    pintarBloqueo(`<h2>Guarde su código de recuperación</h2>
+      <p class="meta">Si olvida la contraseña, este código le permite crear una nueva <b>sin perder los datos</b>. No se vuelve a mostrar.</p>
+      <div class="codigo" id="codigoTxt">${esc(codigo)}</div>
+      <div class="acciones"><button type="button" class="btn sec sm" data-a="copiar-codigo">Copiar</button><button type="button" class="btn sec sm" data-a="descargar-codigo">Descargar hoja (.txt)</button></div>
+      <label class="chk"><input type="checkbox" id="chkCodigo"> Ya guardé mi código en un lugar seguro</label>
+      <button class="btn" id="btnCodigo" data-a="continuar-codigo" disabled>Continuar</button>`);
+  }
+  async function servidorConRegistro() {                        // ¿hay un registro compartido esperando en el servidor?
+    let u = urlSync() || VM_URL;
+    try {
+      if (!u && enWeb) { const j = await (await fetch('/api/ping', { cache: 'no-store' })).json(); if (j && j.app === 'villa-maury-sync') u = location.origin; }
+      if (!u) return false;
+      const r = await fetch(u + '/api/estado', { cache: 'no-store', headers: SYNC.cfg.tok ? { 'X-Token': SYNC.cfg.tok } : {} });
+      if (!r.ok) return false; const est = await r.json(); if (!est.seg) return false;
+      SYNC.cfg = { ...SYNC.cfg, url: u }; return true;
+    } catch { return false; }
+  }
+  async function pantallaBloqueo() {
+    const seg = leerSeg();
+    if (!seg && subtle && !SYNC.irACrear && await servidorConRegistro()) { pantallaUnirse(); return; }
+    if (!subtle) {
+      pintarBloqueo(`<h2>Protección no disponible</h2>
+        <p class="meta">Este navegador o esta dirección no permite el cifrado (se necesita una dirección https o abrir el archivo directamente). Puede continuar, pero <b>los datos no quedarán protegidos</b>.</p>
+        <button class="btn" data-a="continuar-sin">Continuar sin protección</button>`);
+    } else if (!seg) {
+      pintarBloqueo(`<h2>Proteja el programa con una contraseña</h2>
+        <p class="meta">Se pedirá cada vez que abra el programa y cifrará los datos reales guardados. Al terminar recibirá un <b>código de recuperación</b> por si la olvida.</p>
+        <form id="fCrear">
+          <label class="fld">Contraseña (mínimo 8 caracteres)<input name="pw" type="password" required minlength="8" autocomplete="new-password"></label>
+          <label class="fld">Repita la contraseña<input name="pw2" type="password" required minlength="8" autocomplete="new-password"></label>
+          <label class="fld">Pista para recordarla (opcional; no escriba la contraseña)<input name="pista" maxlength="80" autocomplete="off"></label>
+          <div class="error" id="eBloq" role="alert"></div>
+          <button class="btn" type="submit">Crear contraseña</button>
+        </form>
+        <p class="nota"><button type="button" class="enlace" data-a="unirse">${VM_URL ? '<b>Ya existe un registro compartido: entrar con su contraseña</b>' : 'Ya uso Villa Maury en otro equipo: conectar con el servidor'}</button></p>`);
+    } else {
+      pintarBloqueo(`<h2>Programa protegido</h2>
+        <p class="meta">Escriba su contraseña para continuar.</p>
+        <form id="fEntrar">
+          <label class="fld">Contraseña<input name="pw" type="password" required autocomplete="current-password"></label>
+          ${seg.pista ? `<p class="nota" style="margin:0">Pista: ${esc(seg.pista)}</p>` : ''}
+          <label class="chk"><input type="checkbox" class="verpw"> Mostrar lo que escribo</label>
+          <div class="error" id="eBloq" role="alert"></div>
+          <button class="btn" type="submit">Entrar</button>
+        </form>
+        <p class="nota"><button type="button" class="enlace" data-a="olvide">¿Olvidó la contraseña?</button></p>`);
+    }
+  }
+  function pantallaRecuperar() {
+    const seg = leerSeg();
+    if (!seg || seg.v !== 2) {
+      pintarBloqueo(`<h2>No hay código de recuperación</h2>
+        <p class="meta">Esta protección se creó con una versión anterior y no tiene código de recuperación. Puede restaurar un respaldo (con su contraseña de entonces) o borrar los datos protegidos y empezar de nuevo.</p>
+        <button class="btn sec" data-a="borrar-todo">Borrar los datos protegidos</button>
+        <p class="nota"><button type="button" class="enlace" data-a="volver-bloqueo">Volver</button></p>`);
+      return;
+    }
+    pintarBloqueo(`<h2>Recuperar el acceso</h2>
+      <p class="meta">Escriba el código de recuperación que guardó al crear la contraseña y elija una contraseña nueva. <b>Sus datos se conservan.</b></p>
+      <form id="fRecuperar">
+        <label class="fld">Código de recuperación<input name="codigo" required autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX"></label>
+        <label class="fld">Nueva contraseña (mínimo 8 caracteres)<input name="pw" type="password" required minlength="8" autocomplete="new-password"></label>
+        <label class="fld">Repita la nueva contraseña<input name="pw2" type="password" required minlength="8" autocomplete="new-password"></label>
+        <label class="fld">Pista (opcional; no escriba la contraseña)<input name="pista" maxlength="80" autocomplete="off"></label>
+        <div class="error" id="eBloq" role="alert"></div>
+        <button class="btn" type="submit">Cambiar contraseña y entrar</button>
+      </form>
+      <p class="nota">¿No tiene el código? <button type="button" class="enlace" data-a="borrar-todo">Borrar los datos protegidos y empezar de nuevo</button></p>
+      <p class="nota"><button type="button" class="enlace" data-a="volver-bloqueo">Volver</button></p>`);
+  }
+  function borrarProtegido() {
+    const dlg = $('#dlg'), f = $('#dlgForm'); f.onchange = null; f.oninput = null;
+    f.innerHTML = `<div class="dlg-h"><h2>Borrar los datos protegidos</h2></div>
+      <div class="dlg-b"><p>Se eliminarán <b>para siempre</b> los datos reales guardados en este navegador y la contraseña. Los datos de demostración no se afectan. Si tiene un respaldo, podrá restaurarlo después.</p>
+      <label class="fld">Para confirmar, escriba BORRAR<input name="txt" autocomplete="off" required></label></div>
+      <div class="dlg-f"><button type="button" class="btn sec" data-a="no">Cancelar</button><button type="submit" class="btn danger">Borrar todo</button></div>`;
+    f.onsubmit = e => {
+      e.preventDefault();
+      if (f.txt.value.trim().toUpperCase() !== 'BORRAR') { toast('Escriba BORRAR para confirmar'); return; }
+      [KEY_REAL, KEY_SEG, KEY_MODO].forEach(k => { try { localStorage.removeItem(k); } catch { /* sin almacenamiento */ } });
+      dlg.close(); pantallaBloqueo(); toast('Datos protegidos borrados. Cree una contraseña nueva.');
+    };
+    dlg.showModal();
+  }
+
+  async function entrar() {
+    bloqueada = false; ultimaActividad = Date.now();
+    overlay().hidden = true; overlay().innerHTML = '';
+    document.documentElement.classList.remove('bloqueado');
+    await iniciarDatos();
+  }
+  function bloquear() {
+    if (!subtle) { toast('El bloqueo requiere que el cifrado esté disponible'); return; }
+    syncParar(); claveSesion = null; dekRaw = null; bloqueada = true; grupos = []; abiertos.clear();
+    try { $('#dlg').close(); } catch { /* sin diálogo abierto */ }
+    $('#dlgForm').innerHTML = ''; $('#panel').innerHTML = ''; $('#lista').innerHTML = '';
+    $('#resultadoCedula').innerHTML = ''; $('#buscaCedula').value = ''; filtroCedula = null;
+    pantallaBloqueo();
+  }
+  ['click', 'keydown', 'touchstart', 'mousemove'].forEach(ev => document.addEventListener(ev, () => { ultimaActividad = Date.now(); }, { passive: true }));
+  setInterval(() => { if (!bloqueada && subtle && Date.now() - ultimaActividad > INACTIVIDAD_MS) bloquear(); }, 15000);
+  document.addEventListener('change', e => { if (e.target.id === 'chkCodigo') { const b = $('#btnCodigo'); if (b) b.disabled = !e.target.checked; } });
+
+  const esperaTxt = () => `Demasiados intentos. Espere ${Math.max(1, Math.ceil((bloqueoHasta - Date.now()) / 1000))} segundos.`;
+  function salirPrograma() {                                   // bloquea los datos y cierra la ventana
+    if (!bloqueada) bloquear();
+    try { window.close(); } catch { /* el navegador no permite cerrar */ }
+    setTimeout(() => {
+      if (window.closed) return;
+      overlay().innerHTML = '<div class="caja"><h2>Programa cerrado</h2><p class="meta">Sus datos quedaron bloqueados. Ya puede cerrar esta ventana o pestaña.</p><p style="margin:14px 0 0"><button type="button" class="btn" data-a="reabrir">Volver a entrar</button></p></div>';
+      overlay().hidden = false; document.documentElement.classList.add('bloqueado');
+    }, 300);
+  }
+  function fallar(err) {
+    fallos++;
+    if (fallos >= 5) { bloqueoHasta = Date.now() + 60000; fallos = 0; err.textContent = 'Demasiados intentos. Espere 60 segundos.'; return true; }
+    return false;
+  }
+  document.addEventListener('submit', async e => {
+    const f = e.target;
+    if (!['fCrear', 'fEntrar', 'fRecuperar'].includes(f.id)) return;
+    e.preventDefault();
+    const err = $('#eBloq'), btn = f.querySelector('button[type=submit]'); err.textContent = '';
+    if (f.id === 'fCrear') {
+      if (f.pw.value.length < 8) { err.textContent = 'Use al menos 8 caracteres'; return; }
+      if (f.pw.value !== f.pw2.value) { err.textContent = 'Las contraseñas no coinciden'; return; }
+      btn.disabled = true; btn.textContent = 'Protegiendo…';
+      try { pantallaCodigo(await crearClave(f.pw.value, f.pista.value)); }
+      catch { err.textContent = 'No se pudo crear la protección en este navegador.'; btn.disabled = false; btn.textContent = 'Crear contraseña'; }
+    } else if (f.id === 'fEntrar') {
+      if (Date.now() < bloqueoHasta) { err.textContent = esperaTxt(); return; }
+      btn.disabled = true;
+      const v1 = (leerSeg() || {}).v !== 2;
+      const ok = await abrirConClave(f.pw.value);
+      if (ok) {
+        fallos = 0;
+        if (v1) { try { pantallaCodigo(await migrarAV2(f.pw.value)); } catch { err.textContent = 'No se pudo actualizar la protección.'; btn.disabled = false; } return; }
+        await entrar(); return;
+      }
+      if (!fallar(err)) err.textContent = 'Contraseña incorrecta';
+      f.pw.value = ''; btn.disabled = false; f.pw.focus();
+    } else {
+      if (Date.now() < bloqueoHasta) { err.textContent = esperaTxt(); return; }
+      if (f.pw.value !== f.pw2.value) { err.textContent = 'Las contraseñas nuevas no coinciden'; return; }
+      btn.disabled = true;
+      const seg = leerSeg(); let raw;
+      try { raw = await desenvolver(normCodigo(f.codigo.value), unb64(seg.recSalt), seg.iter, seg.recWrap); }
+      catch { if (!fallar(err)) err.textContent = 'El código de recuperación no es correcto'; btn.disabled = false; return; }
+      fallos = 0;
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      seg.salt = b64(salt); seg.wrapPw = await envolver(f.pw.value, salt, seg.iter, raw); seg.pista = String(f.pista.value || '').slice(0, 80);
+      wrSeg(seg);
+      dekRaw = raw; claveSesion = await importarDEK(raw);
+      toast('Contraseña cambiada. Sus datos se conservaron.');
+      await entrar();
+    }
+  });
+
+  /* ----- Desde dentro del programa ----- */
+  function cambiarClave() {
+    const seg0 = leerSeg();
+    if (!subtle || !claveSesion || !dekRaw || !seg0) { toast('Esta función requiere el cifrado activo'); return; }
+    abrirDialogo('Cambiar contraseña', `
+      <label class="fld">Contraseña actual<input name="actual" type="password" required autocomplete="current-password"></label>
+      <label class="fld">Nueva contraseña (mínimo 8 caracteres)<input name="nueva" type="password" required minlength="8" autocomplete="new-password"></label>
+      <label class="fld">Repita la nueva contraseña<input name="nueva2" type="password" required minlength="8" autocomplete="new-password"></label>
+      <label class="fld">Pista para recordarla (opcional; no escriba la contraseña)<input name="pista" maxlength="80" autocomplete="off" value="${esc(seg0.pista || '')}"></label>`, async d => {
+      if (d.nueva !== d.nueva2) throw new Error('Las contraseñas nuevas no coinciden');
+      if (!(await claveCorrecta(d.actual))) throw new Error('La contraseña actual no es correcta');
+      const seg = leerSeg(), salt = crypto.getRandomValues(new Uint8Array(16));
+      seg.salt = b64(salt); seg.wrapPw = await envolver(d.nueva, salt, seg.iter, dekRaw); seg.pista = String(d.pista || '').slice(0, 80);
+      wrSeg(seg);
+      toast('Contraseña actualizada');
+    });
+  }
+  function dialogoCodigo(codigo) {
+    codigoMostrado = codigo;
+    const dlg = $('#dlg'), f = $('#dlgForm'); f.onchange = null; f.oninput = null;
+    f.innerHTML = `<div class="dlg-h"><h2>Su nuevo código de recuperación</h2></div>
+      <div class="dlg-b"><p class="meta">Guárdelo en un lugar seguro. Permite crear una contraseña nueva sin perder los datos. No se vuelve a mostrar y el código anterior ya no sirve.</p>
+      <div class="codigo">${esc(codigo)}</div>
+      <div class="acciones"><button type="button" class="btn sec sm" data-a="copiar-codigo">Copiar</button><button type="button" class="btn sec sm" data-a="descargar-codigo">Descargar hoja (.txt)</button></div></div>
+      <div class="dlg-f"><button type="submit" class="btn">Ya lo guardé</button></div>`;
+    f.onsubmit = e => { e.preventDefault(); dlg.close(); };
+    dlg.addEventListener('close', () => { codigoMostrado = null; }, { once: true });
+    dlg.showModal();
+  }
+  function nuevoCodigoRecuperacion() {
+    if (!subtle || !dekRaw) { toast('Esta función requiere el cifrado activo'); return; }
+    abrirDialogo('Nuevo código de recuperación', `<p class="meta">El código anterior dejará de funcionar. Escriba su contraseña para continuar.</p>
+      <label class="fld">Contraseña actual<input name="actual" type="password" required autocomplete="current-password"></label>`, async d => {
+      if (!(await claveCorrecta(d.actual))) throw new Error('La contraseña no es correcta');
+      const seg = leerSeg(), codigo = nuevoCodigo(), recSalt = crypto.getRandomValues(new Uint8Array(16));
+      seg.recSalt = b64(recSalt); seg.recWrap = await envolver(normCodigo(codigo), recSalt, seg.iter, dekRaw);
+      wrSeg(seg);
+      setTimeout(() => dialogoCodigo(codigo), 60);
+    }, 'Generar código');
+  }
+  function pedirClave(titulo, texto) {
+    return new Promise(res => {
+      const dlg = $('#dlg'), f = $('#dlgForm'); let val = null;
+      f.onchange = null; f.oninput = null;
+      f.innerHTML = `<div class="dlg-h"><h2>${titulo}</h2></div><div class="dlg-b"><p>${esc(texto)}</p>
+        <label class="fld">Contraseña o código de recuperación<input name="pw" type="password" required autocomplete="off"></label></div>
+        <div class="dlg-f"><button type="button" class="btn sec" data-a="no">Cancelar</button><button type="submit" class="btn">Aceptar</button></div>`;
+      f.onsubmit = e => { e.preventDefault(); val = f.pw.value; dlg.close(); };
+      dlg.addEventListener('close', () => res(val), { once: true });
+      dlg.showModal();
+    });
+  }
+
+  /* ============ Datos de demostración (ficticios) ============ */
+  function demoData() {
+    let n = 100;
+    const sitDe = x => !x.ocupacion ? (x.estudia === 'Sí' ? 'Estudiante' : 'No aplica') : /jubilad/i.test(x.ocupacion) ? 'Jubilado/Pensionado' : /ama de casa/i.test(x.ocupacion) ? 'Ama de casa' : /comerciante|electricista|mec[aá]nico|peluquer|costurer/i.test(x.ocupacion) ? 'Trabajador/a independiente' : 'Empleado/a';
+    const extraSalud = x => {
+      const enf = x.enfermedadQuePadece || '';
+      const med = /hiperten/i.test(enf) ? 'Losartán' : /diabet/i.test(enf) ? 'Metformina' : /asma/i.test(enf) ? 'Salbutamol' : enf ? 'Según indicación médica' : '';
+      return { tomaMedicamentos: med ? 'Sí' : 'No', medicamentosCuales: med, deporteCual: x.practicaDeporte === 'Sí' ? 'Fútbol' : '',
+        carreraCursa: x.carreraCursa || (x.estudia === 'Sí' ? (/univers/i.test(x.institucion || '') ? 'Educación universitaria' : 'Educación básica') : '') };
+    };
+    const M = (nom, ape, sx, nac, par, x = {}) => {
+      const [pn, ...sn] = nom.split(' '), [pa, ...sa] = ape.split(' ');
+      n++; const sinCed = parseInt(nac.slice(0, 4), 10) >= 2016;
+      return normalizar({ ...DEFAULTS, primerNombre: pn, segundoNombre: sn.join(' '), primerApellido: pa, segundoApellido: sa.join(' '),
+        sexo: sx, fechaNacimiento: nac, parentesco: par, cedula: 'V9000' + n, desarrollo: 'Villa Maury', etapa: 'I',
+        codigoCarnetPatria: 'D' + (7000 + n), serialCarnetPatria: '0000' + (5500 + n), nroTelefonico: '0412-000' + n, ...x, situacionLaboral: x.situacionLaboral || sitDe(x),
+        cedulado: sinCed ? 'No' : 'Sí', padeceEnfermedad: x.enfermedadQuePadece ? 'Sí' : 'No', ...(sinCed ? { cedula: '' } : {}), ...extraSalud(x) });
+    };
+    const G = (nom, ape, tel, dir, viv, nec, miembros) => {
+      const j = miembros[0];
+      return normalizar({ nombreJefe: nombreDe(j), cedula: j.cedula, telefono: tel, correo: '', direccion: dir, condicionVivienda: viv, necesidades: nec,
+        miembros: miembros.map(m => ({ ...m, direccionCompleta: dir, nroTelefonico: m.parentesco === 'Jefe/a de familia' ? tel : '' })) });
+    };
+    return [
+      G('', '', '0412-0001001', 'Calle 1, Casa 12, Sector Centro', 'Propia', ['Alimentación', 'Salud'], [
+        M('María Elena', 'Rojas Pérez', 'Femenino', '1979-03-14', 'Jefe/a de familia', { gradoInstruccion: 'Bachiller', ocupacion: 'Comerciante', clasificacionIngreso: 'Bajo', perteneceMision: 'Sí', clasificacionFamilia: 'Monoparental' }),
+        M('Luis Alberto', 'Rojas Pérez', 'Masculino', '2005-08-02', 'Hijo/a', { gradoInstruccion: 'Bachiller', estudia: 'Sí', institucion: 'Universidad pública', practicaDeporte: 'Sí', clasificacionFamilia: 'Monoparental' }),
+        M('Ana Sofía', 'Rojas Pérez', 'Femenino', '2013-11-20', 'Hijo/a', { gradoInstruccion: 'Primaria', estudia: 'Sí', institucion: 'U.E. Villa Maury', clasificacionFamilia: 'Monoparental' })]),
+      G('', '', '0414-0002002', 'Calle 2, Casa 4, Sector Norte', 'Alquilada', ['Salud', 'Servicios públicos'], [
+        M('Carlos José', 'Gómez Mora', 'Masculino', '1964-07-09', 'Jefe/a de familia', { estadoCivil: 'Casado/a', gradoInstruccion: 'Técnico', ocupacion: 'Electricista', clasificacionIngreso: 'Medio', inscritoFAOVFAVV: 'Sí', clasificacionFamilia: 'Extendida' }),
+        M('Rosa Elena', 'Díaz', 'Femenino', '1968-01-30', 'Cónyuge', { estadoCivil: 'Casado/a', gradoInstruccion: 'Bachiller', enfermedadQuePadece: 'Hipertensión', clasificacionFamilia: 'Extendida' }),
+        M('Jesús David', 'Gómez Díaz', 'Masculino', '2000-05-17', 'Hijo/a', { gradoInstruccion: 'Universitario', ocupacion: 'Docente', clasificacionFamilia: 'Extendida' })]),
+      G('', '', '0416-0003003', 'Calle 3, Casa 20, Sector Sur', 'Prestada', ['Empleo', 'Alimentación', 'Educación'], [
+        M('Yuleima del Valle', 'Fernández Sosa', 'Femenino', '1990-09-25', 'Jefe/a de familia', { gradoInstruccion: 'Bachiller', ocupacion: 'Ama de casa', perteneceMision: 'Sí', clasificacionFamilia: 'Monoparental' }),
+        M('Kevin', 'Fernández Sosa', 'Masculino', '2010-02-11', 'Hijo/a', { estudia: 'Sí', gradoInstruccion: 'Primaria', institucion: 'U.E. Villa Maury', clasificacionFamilia: 'Monoparental' }),
+        M('Génesis', 'Fernández Sosa', 'Femenino', '2015-06-03', 'Hijo/a', { estudia: 'Sí', institucion: 'U.E. Villa Maury', clasificacionFamilia: 'Monoparental' }),
+        M('Samuel', 'Fernández Sosa', 'Masculino', '2021-12-01', 'Hijo/a', { gradoInstruccion: 'Sin instrucción', clasificacionFamilia: 'Monoparental' })]),
+      G('', '', '0412-0004004', 'Calle 1, Casa 33, Sector Centro', 'Propia', ['Salud', 'Vivienda'], [
+        M('Pedro Pablo', 'Martínez Rivas', 'Masculino', '1951-04-22', 'Jefe/a de familia', { estadoCivil: 'Casado/a', gradoInstruccion: 'Primaria', ocupacion: 'Jubilado', enfermedadQuePadece: 'Diabetes', inscritoFAOVFAVV: 'No', clasificacionFamilia: 'Nuclear' }),
+        M('Carmen Teresa', 'Salas', 'Femenino', '1955-10-08', 'Cónyuge', { estadoCivil: 'Casado/a', gradoInstruccion: 'Primaria', ocupacion: 'Ama de casa', enfermedadQuePadece: 'Artritis', clasificacionFamilia: 'Nuclear' })]),
+      G('', '', '0424-0005005', 'Calle 4, Casa 8, Sector Norte', 'Alquilada', ['Empleo', 'Servicios públicos'], [
+        M('Daniel Eduardo', 'Silva Ochoa', 'Masculino', '1985-12-12', 'Jefe/a de familia', { estadoCivil: 'Casado/a', gradoInstruccion: 'Universitario', ocupacion: 'Obrero', clasificacionIngreso: 'Bajo', practicaDeporte: 'Sí' }),
+        M('Marisol', 'Peña', 'Femenino', '1987-03-05', 'Cónyuge', { estadoCivil: 'Casado/a', gradoInstruccion: 'Bachiller', ocupacion: 'Costurera' }),
+        M('Andrés', 'Silva Peña', 'Masculino', '2011-09-19', 'Hijo/a', { estudia: 'Sí', gradoInstruccion: 'Primaria', institucion: 'U.E. Villa Maury', practicaDeporte: 'Sí' }),
+        M('Valeria', 'Silva Peña', 'Femenino', '2016-04-27', 'Hijo/a', { estudia: 'Sí', institucion: 'U.E. Villa Maury' })]),
+      G('', '', '0412-0006006', 'Calle 5, Casa 2, Sector Sur', 'Propia', ['Salud', 'Alimentación'], [
+        M('Mariela Josefina', 'Contreras León', 'Femenino', '1972-08-30', 'Jefe/a de familia', { gradoInstruccion: 'Universitario', ocupacion: 'Enfermera', clasificacionIngreso: 'Medio', inscritoFAOVFAVV: 'Sí', clasificacionFamilia: 'Extendida' }),
+        M('Dolores', 'León', 'Femenino', '1945-02-14', 'Padre/Madre', { gradoInstruccion: 'Primaria', enfermedadQuePadece: 'Hipertensión', clasificacionFamilia: 'Extendida' }),
+        M('Paola', 'Contreras León', 'Femenino', '2001-07-21', 'Hijo/a', { gradoInstruccion: 'Universitario', estudia: 'Sí', institucion: 'Universidad pública', clasificacionFamilia: 'Extendida' })]),
+      G('', '', '0414-0007007', 'Calle 3, Casa 5, Sector Sur', 'Prestada', ['Vivienda', 'Empleo'], [
+        M('José Gregorio', 'Torres Blanco', 'Masculino', '1993-11-02', 'Jefe/a de familia', { estadoCivil: 'Concubino/a', gradoInstruccion: 'Bachiller', ocupacion: 'Mecánico', perteneceMision: 'Sí' }),
+        M('Daniela', 'Marcano', 'Femenino', '1995-05-16', 'Cónyuge', { estadoCivil: 'Concubino/a', gradoInstruccion: 'Técnico', ocupacion: 'Peluquera' }),
+        M('Mateo', 'Torres Marcano', 'Masculino', '2024-01-09', 'Hijo/a', { gradoInstruccion: 'Sin instrucción' })]),
+      G('', '', '0416-0008008', 'Calle 2, Casa 17, Sector Norte', 'Propia', ['Alimentación', 'Educación'], [
+        M('Gladys Coromoto', 'Navarro Ruiz', 'Femenino', '1958-06-06', 'Jefe/a de familia', { estadoCivil: 'Viudo/a', gradoInstruccion: 'Primaria', ocupacion: 'Ama de casa', enfermedadQuePadece: 'Asma', perteneceMision: 'Sí', clasificacionFamilia: 'Extendida' }),
+        M('Brayan', 'Navarro Pérez', 'Masculino', '2010-03-23', 'Nieto/a', { estudia: 'Sí', institucion: 'Liceo Villa Maury', gradoInstruccion: 'Primaria', clasificacionFamilia: 'Extendida' }),
+        M('Isabella', 'Navarro Pérez', 'Femenino', '2014-10-10', 'Nieto/a', { estudia: 'Sí', institucion: 'U.E. Villa Maury', clasificacionFamilia: 'Extendida' })]),
+    ];
+  }
+
+  /* ============ Panel de indicadores ============ */
+  const cuenta = (arr, fn) => arr.reduce((o, x) => { const k = fn(x); if (k) o[k] = (o[k] || 0) + 1; return o; }, {});
+  const pct = (v, t) => t ? Math.round(v / t * 100) : 0;
+
+  function barras(obj, total) {
+    const e = Object.entries(obj).sort((a, b) => b[1] - a[1]);
+    if (!e.length) return '<p class="vacio">Sin datos todavía.</p>';
+    return e.map(([k, v]) => `<div class="bar-row"><span>${esc(k)}</span><span class="bar-t"><i style="width:${pct(v, total)}%"></i></span><span class="bar-v">${v} (${pct(v, total)}%)</span></div>`).join('');
+  }
+  function dona(obj) {
+    const e = Object.entries(obj).sort((a, b) => b[1] - a[1]);
+    const t = e.reduce((s, [, v]) => s + v, 0);
+    if (!t) return '<p class="vacio">Sin datos todavía.</p>';
+    let acc = 0;
+    const stops = e.map(([, v], i) => { const a = acc / t * 100; acc += v; return `${COL[i % COL.length]} ${a}% ${acc / t * 100}%`; });
+    return `<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${stops.join(',')})"><span>${t}</span></div>
+      <ul class="legend">${e.map(([k, v], i) => `<li><i style="background:${COL[i % COL.length]}"></i>${esc(k)}: <b>${v}</b> (${pct(v, t)}%)</li>`).join('')}</ul></div>`;
+  }
+  const card = (t, body, nota = '') => `<section class="card"><h3>${t}</h3>${body}${nota ? `<p class="nota">${nota}</p>` : ''}</section>`;
+
+  function renderPanel() {
+    const P = $('#panel');
+    if (!grupos.length) {
+      P.innerHTML = `<div class="card"><h3>Aún no hay datos para mostrar</h3><p>Ve a <b>Grupos familiares</b> y registra un grupo, o carga los datos de demostración.</p>
+        <button class="btn" data-a="demo">Cargar datos de demostración</button></div>`;
+      return;
+    }
+    const pers = grupos.flatMap(g => g.miembros);
+    const nG = grupos.length, nP = pers.length;
+    const conEdad = pers.filter(m => edad(m.fechaNacimiento) !== null);
+    const edades = conEdad.map(m => edad(m.fechaNacimiento));
+    const enfermos = pers.filter(m => m.padeceEnfermedad === 'Sí').length;
+    const estudian = pers.filter(m => m.estudia === 'Sí').length;
+    const mayores = edades.filter(e => e >= 60).length;
+    const jefes = grupos.map(g => g.miembros.find(esJefe) || g.miembros[0]).filter(Boolean);
+    const jefaturaF = jefes.filter(j => j.sexo === 'Femenino').length;
+    const gruposConMayor = grupos.filter(g => g.miembros.some(m => (edad(m.fechaNacimiento) ?? -1) >= 60)).length;
+
+    const nec = {}; grupos.forEach(g => g.necesidades.forEach(n => nec[n] = (nec[n] || 0) + 1));
+    const viv = cuenta(grupos, g => g.condicionVivienda);
+    const rangos = [['0 a 5', 0, 5], ['6 a 12', 6, 12], ['13 a 17', 13, 17], ['18 a 29', 18, 29], ['30 a 59', 30, 59], ['60 o más', 60, 200]];
+    const porEdad = {}; rangos.forEach(([l, a, b]) => { porEdad[l] = edades.filter(e => e >= a && e <= b).length; });
+    const sexo = cuenta(pers, m => m.sexo);
+    const instr = cuenta(pers, m => m.gradoInstruccion);
+    const ingreso = cuenta(pers, m => m.clasificacionIngreso);
+    const sitLab = cuenta(pers, m => m.situacionLaboral && m.situacionLaboral !== 'No aplica' ? m.situacionLaboral : null);
+    const nSit = Object.values(sitLab).reduce((a, b) => a + b, 0);
+    const civilJefe = cuenta(jefes, j => j.estadoCivil);
+    const cedulados = cuenta(pers, m => m.cedulado === 'No' ? 'Sin cédula' : 'Cedulados');
+    const saludVida = { 'Padecen alguna enfermedad': pers.filter(m => m.padeceEnfermedad === 'Sí').length, 'Toman medicamentos': pers.filter(m => m.tomaMedicamentos === 'Sí').length, 'Practican algún deporte': pers.filter(m => m.practicaDeporte === 'Sí').length, 'Estudian actualmente': pers.filter(m => m.estudia === 'Sí').length };
+    const clasif = cuenta(grupos, g => (g.miembros[0] || {}).clasificacionFamilia);
+    const torres = cuenta(grupos, g => (g.torreSocio || '').trim());
+    const nConTorre = Object.values(torres).reduce((a, b) => a + b, 0);
+
+    const topNec = Object.entries(nec).sort((a, b) => b[1] - a[1])[0];
+    const hallazgos = [
+      topNec && `La necesidad más frecuente es <b>${esc(topNec[0])}</b>, señalada por ${topNec[1]} de ${nG} grupos (${pct(topNec[1], nG)}%).`,
+      `<b>${pct(jefaturaF, nnz(jefes.length))}%</b> de los grupos tiene jefatura femenina (${jefaturaF} de ${jefes.length}).`,
+      `<b>${gruposConMayor}</b> grupos (${pct(gruposConMayor, nG)}%) cuentan con al menos un adulto mayor de 60 años.`,
+      `El tamaño promedio del grupo familiar es de <b>${(nP / nG).toFixed(1)}</b> personas.`
+    ].filter(Boolean);
+
+    P.innerHTML = `
+      <div class="grid kpis">
+        <div class="card kpi"><b>${nG}</b><span>Grupos familiares</span></div>
+        <div class="card kpi"><b>${nP}</b><span>Personas registradas</span></div>
+        <div class="card kpi"><b>${(nP / nG).toFixed(1)}</b><span>Personas por grupo</span></div>
+        <div class="card kpi"><b>${estudian}</b><span>Personas que estudian</span></div>
+        <div class="card kpi"><b>${enfermos}</b><span>Con enfermedad declarada</span></div>
+        <div class="card kpi"><b>${mayores}</b><span>Adultos mayores (60+)</span></div>
+      </div>
+      <div class="card hallazgos"><h3>Lectura de los datos</h3><ul>${hallazgos.map(h => `<li>${h}</li>`).join('')}</ul></div>
+      <div class="grid charts">
+        ${card('Necesidades prioritarias', barras(nec, nG), 'Porcentaje sobre el total de grupos (cada grupo puede marcar varias).')}
+        ${card('Condición de la vivienda', dona(viv), 'Grupos familiares.')}
+        ${card('Personas por rango de edad', barras(porEdad, conEdad.length), `Sobre ${conEdad.length} personas con fecha de nacimiento${nP - conEdad.length ? `; ${nP - conEdad.length} sin dato` : ''}.`)}
+        ${card('Sexo', dona(sexo), 'Personas registradas.')}
+        ${card('Grado de instrucción', barras(instr, nP), 'Sobre el total de personas.')}
+        ${card('Clasificación de ingreso', barras(ingreso, nP), 'Sobre el total de personas.')}
+        ${card('Situación laboral', barras(sitLab, nSit), `Sobre ${nSit} personas con situación laboral registrada.`)}
+        ${card('Estado civil del jefe/a de familia', dona(civilJefe), 'Un jefe/a por grupo familiar.')}
+        ${card('Documentación: cédula', dona(cedulados), 'Personas registradas.')}
+        ${card('Salud, deporte y estudios', barras(saludVida, nP), 'Personas, sobre el total registrado.')}
+        ${card('Clasificación de la familia', dona(clasif), 'Grupos familiares.')}
+        ${nConTorre ? card('Grupos por torre o socio productivo', barras(torres, nG), `Sobre ${nG} grupos; ${nConTorre} con este dato registrado.`) : ''}
+      </div>`;
+  }
+  const nnz = n => n || 1;
+
+  /* ============ Lista de grupos ============ */
+  const ciTxt = (cedulado, ced) => (cedulado === 'No' || !ced) ? 'Sin cédula' : 'C.I. ' + ver('cedula', ced);
+  const infoJefe = g => {
+    const j = g.miembros.find(esJefe) || g.miembros[0] || {};
+    const t = [j.estadoCivil && 'Estado civil: ' + j.estadoCivil, j.ocupacion && 'Profesión u oficio: ' + j.ocupacion, j.situacionLaboral && j.situacionLaboral !== 'No aplica' && j.situacionLaboral].filter(Boolean).join(' · ');
+    return t ? `<p class="meta">${esc(t)}</p>` : '';
+  };
+  const normCed = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  function buscarPorCedula() {
+    const crudo = $('#buscaCedula').value.trim(), q = normCed(crudo);
+    if (!q) { toast('Escriba la cédula del jefe de familia'); return; }
+    const soloNum = /^[0-9]+$/.test(q);
+    const coincide = c => { const n = normCed(c); return !!n && (soloNum ? n.replace(/\D/g, '') === q : n === q); };
+    const jefeDe = g => g.miembros.find(esJefe) || g.miembros[0] || {};
+    let hallados = grupos.filter(g => coincide(g.cedula) || coincide(jefeDe(g).cedula)), nota = '';
+    if (!hallados.length) {                                   // quizá escribió la cédula de otro integrante
+      const porMiembro = grupos.filter(g => g.miembros.some(m => coincide(m.cedula)));
+      if (porMiembro.length) {
+        const g = porMiembro[0], m = g.miembros.find(x => coincide(x.cedula));
+        hallados = [g]; nota = `Esa cédula no es de un jefe/a de familia: es de ${nombreDe(m)} (${m.parentesco || 'integrante'}), del grupo de ${g.nombreJefe}.`;
+      }
+    }
+    filtroCedula = { q: crudo, ids: hallados.map(g => g.id), nota };
+    hallados.forEach(g => abiertos.add(g.id));
+    renderLista();
+  }
+  function limpiarCedula() { filtroCedula = null; $('#buscaCedula').value = ''; renderLista(); }
+  function pintarResultadoCedula() {
+    const r = $('#resultadoCedula'), lim = $('#tab-grupos [data-a=limpiar-cedula]');
+    if (!r) return;
+    if (!filtroCedula) { r.innerHTML = ''; if (lim) lim.hidden = true; return; }
+    if (lim) lim.hidden = false;
+    const gs = grupos.filter(g => filtroCedula.ids.includes(g.id));
+    if (!gs.length) { r.innerHTML = `<div class="resultado no">No se encontró ningún jefe de familia con la cédula <b>${esc(filtroCedula.q)}</b>. Revise el número (puede escribirlo con o sin la letra V o E).</div>`; return; }
+    r.innerHTML = gs.map(g => {
+      const ms = g.miembros.slice().sort((a, b) => Number(esJefe(b)) - Number(esJefe(a)));
+      return `<div class="resultado">${filtroCedula.nota ? `<p style="margin:0 0 6px"><b>${esc(filtroCedula.nota)}</b></p>` : ''}Núcleo familiar de <b>${esc(g.nombreJefe)}</b>: <b>${g.miembros.length}</b> persona${g.miembros.length === 1 ? '' : 's'}.<br><span class="meta">${ms.map(m => esc(nombreDe(m)) + (esJefe(m) ? ' (jefe/a)' : ' — ' + esc(m.parentesco || ''))).join(' · ')}</span></div>`;
+    }).join('');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'buscaCedula') { e.preventDefault(); buscarPorCedula(); } });
+  function renderLista() {
+    pintarResultadoCedula();
+    const f = $('#buscador').value.trim().toLowerCase();
+    const lista = filtroCedula ? grupos.filter(g => filtroCedula.ids.includes(g.id)) : !f ? grupos : grupos.filter(g =>
+      (g.nombreJefe || '').toLowerCase().includes(f) || (g.cedula || '').toLowerCase().includes(f) || (g.torreSocio || '').toLowerCase().includes(f) ||
+      g.miembros.some(m => nombreDe(m).toLowerCase().includes(f) || (m.cedula || '').toLowerCase().includes(f)));
+    $('#lista').innerHTML = !lista.length
+      ? `<div class="card vacio">${grupos.length ? 'Ningún grupo coincide con la búsqueda.' : 'No hay grupos registrados. Usa “+ Nuevo grupo familiar” o carga los datos de demostración.'}</div>`
+      : lista.map(g => `
+      <article class="card grupo">
+        <h3>${esc(g.nombreJefe)} <span class="meta">${esc(ciTxt(null, g.cedula))}</span></h3>
+        <p class="meta">${esc(ver('direccion', g.direccion))}</p>
+        ${infoJefe(g)}
+        ${g.torreSocio ? `<p class="meta">Torre o socio productivo: <b>${esc(g.torreSocio)}</b></p>` : ''}
+        <p class="meta">Teléfono: ${esc(ver('telefono', g.telefono))} · Vivienda ${esc((g.condicionVivienda || '').toLowerCase())} · ${g.miembros.length} miembro${g.miembros.length === 1 ? '' : 's'}</p>
+        <div class="chips">${g.necesidades.length ? g.necesidades.map(n => `<span class="chip">${esc(n)}</span>`).join('') : '<span class="meta">Sin necesidades marcadas</span>'}</div>
+        <div class="acciones">
+          <button class="btn sm" data-a="toggle" data-g="${g.id}">${abiertos.has(g.id) ? 'Ocultar miembros' : 'Ver miembros'}</button>
+          <button class="btn sec sm" data-a="nuevo-miembro" data-g="${g.id}">+ Agregar miembro</button>
+          <button class="btn warn sm" data-a="editar-grupo" data-g="${g.id}">Editar grupo</button>
+          <button class="btn danger sm" data-a="borrar-grupo" data-g="${g.id}">Eliminar</button>
+        </div>
+        <div class="miembros ${abiertos.has(g.id) ? 'on' : ''}">${g.miembros.map(m => miembroHTML(g, m)).join('')}</div>
+      </article>`).join('');
+  }
+
+  function miembroHTML(g, m) {
+    const e = edad(m.fechaNacimiento);
+    const secs = [...new Set(CAMPOS.map(c => c[0]))];
+    const ficha = secs.map(s => `<h4>${s}</h4><dl>${CAMPOS.filter(c => c[0] === s).map(c => `<div><dt>${c[2]}</dt><dd>${esc(ver(c[1], m[c[1]]))}</dd></div>`).join('')}</dl>`).join('');
+    return `<details class="mi"><summary>${esc(nombreDe(m))}<small>${esc(m.parentesco || '')}${e !== null ? ' · ' + e + ' años' : ''} · ${esc(ciTxt(m.cedulado, m.cedula))}</small></summary>
+      <div class="ficha">${ficha}
+        <div class="acciones no-print">
+          <button class="btn warn sm" data-a="editar-miembro" data-g="${g.id}" data-m="${m.id}">Editar miembro</button>
+          ${esc(m.parentesco) === 'Jefe/a de familia' ? '' : `<button class="btn danger sm" data-a="borrar-miembro" data-g="${g.id}" data-m="${m.id}">Quitar del grupo</button>`}
+        </div></div></details>`;
+  }
+
+  /* ============ Formularios (ventana) ============ */
+  const OPERADORAS = [['0416', 'Movilnet'], ['0426', 'Movilnet'], ['0414', 'Movistar'], ['0424', 'Movistar'], ['0412', 'Digitel'], ['0422', 'Digitel'], ['0212', 'Local']];
+  function telHTML(k, etiqueta, val) {
+    const d = String(val || '').replace(/\D/g, '');
+    const op = (d.length === 11 && OPERADORAS.some(o => o[0] === d.slice(0, 4))) ? d.slice(0, 4) : '';
+    const num = op ? d.slice(4) : '';
+    return `<div class="fld"><span>${etiqueta}</span><div class="telfila">
+      <select name="${k}_op" aria-label="Operadora"><option value="">Operadora</option>${OPERADORAS.map(o => `<option value="${o[0]}" ${o[0] === op ? 'selected' : ''}>${o[0]} (${o[1]})</option>`).join('')}</select>
+      <input name="${k}_num" inputmode="numeric" maxlength="7" pattern="[0-9]{7}" title="7 dígitos, sin guion" placeholder="Número (7 dígitos)" aria-label="Número de teléfono" value="${esc(num)}"></div></div>`;
+  }
+  const juntarTel = (d, k) => {
+    const op = d[k + '_op'], nu = String(d[k + '_num'] || '').replace(/\D/g, '');
+    delete d[k + '_op']; delete d[k + '_num'];
+    return op && nu ? `${op}-${nu}` : '';
+  };
+  function campoHTML(c, val) {
+    const [, k, l, t, o, p] = c;
+    if (t === 'telefono') return telHTML(k, l, val);
+    let inp;
+    if (t === 'select') {
+      const ops = (val && !o.includes(val)) ? [...o, val] : o;
+      inp = `<select name="${k}">${ops.map(x => `<option ${x === (val || o[0]) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
+    } else inp = `<input name="${k}" type="${t}" value="${esc(val)}" ${k === 'primerNombre' ? 'required' : ''} ${p ? `pattern="${p}" title="Formato: V12345678"` : ''}>`;
+    return `<label class="fld">${l}${inp}</label>`;
+  }
+
+  function enlazarDependientes(f) {
+    const sync = () => {
+      [['padeceEnfermedad', [['enfermedadQuePadece', true]]], ['estudia', [['carreraCursa', true], ['institucion', false]]],
+        ['practicaDeporte', [['deporteCual', true]]], ['tomaMedicamentos', [['medicamentosCuales', true]]]].forEach(([sel, campos]) => {
+        const se = f.querySelector(`[name=${sel}]`); if (!se) return;
+        const on = se.value === 'Sí';
+        campos.forEach(([n, req]) => { const el = f.querySelector(`[name=${n}]`); if (!el) return; const lb = el.closest('label'); if (lb) lb.hidden = !on; el.required = on && req; if (!on) el.value = ''; });
+      });
+      const cd = f.querySelector('[name=cedulado]'), ce = f.querySelector('[name=cedula]');
+      if (cd && ce) { const on = cd.value === 'Sí'; const lb = ce.closest('label'); if (lb) lb.hidden = !on; ce.required = on; if (!on) ce.value = ''; }
+    };
+    const tel = () => f.querySelectorAll('select[name$="_op"]').forEach(op => {
+      const num = f.querySelector(`[name="${op.name.slice(0, -3)}_num"]`);
+      if (!num) return;
+      const need = op.value !== '' || num.value !== '';
+      op.required = need; num.required = need;
+    });
+    const todo = () => { sync(); tel(); };
+    f.onchange = todo; f.oninput = tel; todo();
+  }
+  function abrirDialogo(titulo, cuerpo, onOk, okTxt = 'Guardar') {
+    const f = $('#dlgForm');
+    f.innerHTML = `<div class="dlg-h"><h2>${titulo}</h2></div><div class="dlg-b">${cuerpo}</div>
+      <div class="dlg-f"><button type="button" class="btn sec" data-a="cerrar">Cancelar</button><button type="submit" class="btn">${okTxt}</button></div>`;
+    f.onsubmit = async e => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      const d = Object.fromEntries(new FormData(f).entries());
+      d.__necesidades = [...f.querySelectorAll('input[name="nec"]:checked')].map(x => x.value);
+      try { await onOk(d); $('#dlg').close(); } catch (er) { toast(er.message || 'No se pudo guardar'); }
+    };
+    $('#dlg').showModal();
+    enlazarDependientes(f);
+  }
+
+  const JEFE_TRAB = ['gradoInstruccion', 'estudia', 'carreraCursa', 'institucion', 'ocupacion', 'situacionLaboral', 'lugarTrabajo', 'clasificacionIngreso', 'padeceEnfermedad', 'enfermedadQuePadece', 'tomaMedicamentos', 'medicamentosCuales'];
+  const JEFE_PART = ['perteneceMision', 'practicaDeporte', 'deporteCual', 'inscritoFAOVFAVV', 'clasificacionFamilia', 'codigoCarnetPatria', 'serialCarnetPatria'];
+  function formGrupo(g) {
+    const j = g ? (g.miembros.find(esJefe) || g.miembros[0] || {}) : {};
+    const nombres = [j.primerNombre, j.segundoNombre].filter(Boolean).join(' ');
+    const apellidos = [j.primerApellido, j.segundoApellido].filter(Boolean).join(' ');
+    const v = k => g ? esc(g[k] || '') : '';
+    const sel = (name, ops, cur) => `<select name="${name}">${ops.map(o => `<option ${o === cur ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+    const jj = { ...DEFAULTS, ...j };
+    const cj = k => campoHTML(CAMPOS.find(c => c[1] === k), jj[k] || '');
+    const body = `<fieldset><legend>Jefe/a de familia</legend><div class="fgrid">
+        <label class="fld">Nombres<input name="nombres" required value="${esc(nombres || (g ? g.nombreJefe : ''))}"></label>
+        <label class="fld">Apellidos<input name="apellidos" value="${esc(apellidos)}"></label>
+        ${cj('cedulado')}
+        <label class="fld">Cédula (ej: V12345678)<input name="cedula" pattern="[VEve][0-9]{7,9}" title="Formato: V12345678" value="${v('cedula')}"></label>
+        ${cj('nacionalidad')}
+        <label class="fld">Sexo${sel('sexo', ['Femenino', 'Masculino', 'Otro'], j.sexo || 'Femenino')}</label>
+        <label class="fld">Fecha de nacimiento<input name="fechaNacimiento" type="date" value="${esc(j.fechaNacimiento || '')}"></label>
+        ${cj('estadoCivil')}
+      </div></fieldset>
+      <fieldset><legend>Contacto</legend><div class="fgrid">
+        ${telHTML('telefono', 'Teléfono', g ? g.telefono : '')}
+        <label class="fld">Correo (opcional)<input name="correo" type="email" value="${v('correo')}"></label>
+      </div></fieldset>
+      <fieldset><legend>Educación, trabajo y salud del jefe/a</legend><div class="fgrid">
+        ${JEFE_TRAB.map(cj).join('')}
+      </div></fieldset>
+      <fieldset><legend>Participación y Carnet de la Patria</legend><div class="fgrid">
+        ${JEFE_PART.map(cj).join('')}
+      </div></fieldset>
+      <fieldset><legend>Vivienda</legend><div class="fgrid">
+        <label class="fld ancho">Dirección completa (calle, casa, sector)<textarea name="direccion" rows="2" required>${v('direccion')}</textarea></label>
+        <label class="fld">Condición de la vivienda${sel('condicionVivienda', VIVIENDA, g ? g.condicionVivienda : 'Propia')}</label>
+        <label class="fld">Torre o socio productivo<input name="torreSocio" list="dlTorreSocio" maxlength="80" placeholder="Ej: Torre 3 / nombre del socio" value="${v('torreSocio')}"></label>
+        <datalist id="dlTorreSocio">${[...new Set(grupos.map(x => (x.torreSocio || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es', { numeric: true })).map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+      </div></fieldset>
+      <fieldset><legend>Necesidades prioritarias del grupo</legend><div class="checks">
+        ${NECESIDADES.map(n => `<label><input type="checkbox" name="nec" value="${n}" ${g && g.necesidades.includes(n) ? 'checked' : ''}>${n}</label>`).join('')}
+      </div></fieldset>`;
+    abrirDialogo(g ? 'Editar grupo familiar' : 'Nuevo grupo familiar', body, d => {
+      d.telefono = juntarTel(d, 'telefono');
+      const [pn, ...sn] = d.nombres.trim().split(/\s+/), [pa, ...sa] = (d.apellidos || '').trim().split(/\s+/).filter(Boolean);
+      const datosJefe = { primerNombre: pn || '', segundoNombre: sn.join(' '), primerApellido: pa || '', segundoApellido: sa.join(' '),
+        cedula: d.cedulado === 'No' ? '' : (d.cedula || '').toUpperCase(), sexo: d.sexo, fechaNacimiento: d.fechaNacimiento, nroTelefonico: d.telefono, correoElectronico: d.correo,
+        extranjero: d.nacionalidad === 'Extranjero/a' ? 'Sí' : 'No' };
+      ['nacionalidad', 'cedulado', 'estadoCivil', ...JEFE_TRAB, ...JEFE_PART].forEach(k => { datosJefe[k] = d[k] ?? ''; });
+      if (datosJefe.padeceEnfermedad !== 'Sí') datosJefe.enfermedadQuePadece = '';
+      const base = { cedula: datosJefe.cedula, telefono: d.telefono, correo: d.correo, direccion: d.direccion, condicionVivienda: d.condicionVivienda, torreSocio: (d.torreSocio || '').trim(), necesidades: d.__necesidades };
+      if (g) {
+        Object.assign(g, base);
+        const jm = g.miembros.find(esJefe) || g.miembros[0];
+        if (jm) Object.assign(jm, datosJefe);
+        g.nombreJefe = nombreDe(jm || datosJefe);
+        toast('Grupo actualizado');
+      } else {
+        const jm = { ...DEFAULTS, id: uid(), parentesco: 'Jefe/a de familia', direccionCompleta: d.direccion, ...datosJefe };
+        const ng = normalizar({ ...base, nombreJefe: nombreDe(jm), miembros: [jm] });
+        grupos.push(ng);
+        abiertos.add(ng.id);
+        toast('Grupo familiar registrado');
+      }
+      guardar(); renderTodo();
+    });
+  }
+
+  function formMiembro(g, m) {
+    const ref = g.miembros.find(esJefe) || {};
+    const nuevo = !m;
+    const val = nuevo ? { ...DEFAULTS, direccionCompleta: g.direccion, estado: ref.estado, municipio: ref.municipio, parroquia: ref.parroquia, desarrollo: ref.desarrollo,
+      etapa: ref.etapa, torre: ref.torre, piso: ref.piso, nroApartamentoCasa: ref.nroApartamentoCasa, nomenclatura: ref.nomenclatura,
+      fechaAdjudicacion: ref.fechaAdjudicacion, organizacionConstructor: ref.organizacionConstructor, nroBeneficiario: ref.nroBeneficiario, parentesco: 'Hijo/a' } : { ...m };
+    if (!nuevo && !val.primerNombre && val.nombre) { const [a, ...b] = val.nombre.split(' '); val.primerNombre = a; val.segundoNombre = b.join(' '); }
+    const secs = [...new Set(CAMPOS.map(c => c[0]))];
+    const body = secs.map(s => `<fieldset><legend>${s}</legend><div class="fgrid">${CAMPOS.filter(c => c[0] === s).map(c => campoHTML(c, val[c[1]] || '')).join('')}</div></fieldset>`).join('');
+    abrirDialogo(nuevo ? 'Agregar miembro' : 'Editar miembro', body, d => {
+      delete d.__necesidades; delete d.nec;
+      d.nroTelefonico = juntarTel(d, 'nroTelefonico');
+      d.cedula = d.cedulado === 'No' ? '' : (d.cedula || '').toUpperCase();
+      if (d.padeceEnfermedad !== 'Sí') d.enfermedadQuePadece = '';
+      if (!d.primerNombre.trim()) { toast('El primer nombre es obligatorio'); return; }
+      if (nuevo) { g.miembros.push({ ...DEFAULTS, id: uid(), ...d, nombre: nombreDe(d) }); toast('Miembro agregado'); }
+      else {
+        Object.assign(m, d); m.nombre = nombreDe(m);
+        if (esJefe(m)) { g.nombreJefe = nombreDe(m); g.cedula = m.cedula; }
+        toast('Miembro actualizado');
+      }
+      abiertos.add(g.id); guardar(); renderTodo();
+    });
+  }
+
+  /* ============ Exportar / respaldo ============ */
+  /* En la página publicada las descargas pasan por el visor (con confirmación); fuera de ella se usa el método clásico. */
+  async function guardarArchivo(nombre, texto, tipo) {
+    try {
+      const sinRespuesta = new Promise(r => setTimeout(() => r(null), 2500));
+      const dl = (window.claude && window.claude.use) ? await Promise.race([window.claude.use('downloads'), sinRespuesta]) : null;
+      if (dl) { await dl.save({ filename: nombre, data: texto }); return true; }
+    } catch (e) { if (e && e.code === 'declined') { toast('Descarga cancelada'); return false; } }
+    const url = URL.createObjectURL(new Blob([texto], { type: tipo }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: nombre });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return true;
+  }
+  function confirmar(msg) {
+    return new Promise(res => {
+      const dlg = $('#dlg'), f = $('#dlgForm'); let ok = false; f.onchange = null;
+      f.innerHTML = `<div class="dlg-h"><h2>Confirmar</h2></div><div class="dlg-b"><p>${esc(msg)}</p></div>
+        <div class="dlg-f"><button type="button" class="btn sec" data-a="no">Cancelar</button><button type="submit" class="btn danger">Aceptar</button></div>`;
+      f.onsubmit = e => { e.preventDefault(); ok = true; dlg.close(); };
+      dlg.addEventListener('close', () => res(ok), { once: true });
+      dlg.showModal();
+    });
+  }
+  const urlCompartir = () => PUBLIC_URL || (/^https?:/.test(location.href) ? location.href.split('#')[0] : '');
+  function compartir() {
+    const url = urlCompartir();
+    let cuerpo;
+    if (!url) cuerpo = '<p>Esta copia se abrió como archivo local, por eso no tiene un enlace de internet. Abra la aplicación desde su enlace publicado para ver el código QR.</p>';
+    else {
+      let svg = ''; try { svg = qrSvg(url); } catch { svg = ''; }
+      cuerpo = `<div class="qr-box">${svg || '<div class="qr-vacio">No se pudo generar el QR.</div>'}</div>
+        <p class="meta" style="text-align:center">Escanee el código con la cámara del teléfono para abrir la aplicación.</p>
+        <label class="fld">Enlace<input id="lnk" readonly value="${esc(url)}"></label>
+        <div class="acciones"><button type="button" class="btn sm" data-a="copiar-enlace">Copiar enlace</button><button type="button" class="btn sec sm" data-a="descargar-qr">Descargar QR</button></div>
+        <p class="nota">El enlace abre la aplicación, pero los datos que se registren se guardan solo en el dispositivo de cada persona (no se comparten entre equipos). Use el respaldo JSON para pasar datos de un equipo a otro.</p>`;
+    }
+    const f = $('#dlgForm');
+    f.innerHTML = `<div class="dlg-h"><h2>Compartir la aplicación</h2></div><div class="dlg-b">${cuerpo}</div><div class="dlg-f"><button type="button" class="btn" data-a="cerrar">Cerrar</button></div>`;
+    f.onsubmit = e => { e.preventDefault(); $('#dlg').close(); };
+    $('#dlg').showModal();
+  }
+  async function copiarEnlace() {
+    const url = urlCompartir();
+    try { await navigator.clipboard.writeText(url); toast('Enlace copiado'); }
+    catch { const i = $('#lnk'); if (i) { i.select(); try { document.execCommand('copy'); toast('Enlace copiado'); } catch { toast('Seleccione el enlace y cópielo'); } } }
+  }
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csvVal = (m, k) => k === 'enfermedadQuePadece' ? (m.padeceEnfermedad === 'Sí' ? (m.enfermedadQuePadece || 'Sí') : 'No')
+    : k === 'cedula' ? (m.cedulado === 'No' || !m.cedula ? 'No cedulado' : m.cedula) : m[k];
+
+  async function exportarCSV() {
+    if (!grupos.length) return toast('No hay datos para exportar');
+    if (modo === 'real' && !(await confirmar('El archivo CSV no va cifrado y contiene datos personales. Guárdelo en un lugar seguro. ¿Continuar?'))) return;
+    let csv = CSV_COLS.map(c => q(c[0])).join(',') + '\n';
+    grupos.forEach(g => g.miembros.forEach(m => { csv += CSV_COLS.map(c => q(c[1] === 'torreSocio' ? (g.torreSocio || '') : csvVal(m, c[1]))).join(',') + '\n'; }));
+    if (await guardarArchivo(`VillaMaury_RegistroIntegral_${modo === 'demo' ? 'DEMO' : 'CarnetPatria'}.csv`, '\uFEFF' + csv, 'text/csv;charset=utf-8;')) toast('CSV listo');
+  }
+  async function respaldo() {
+    const fecha = new Date().toISOString().slice(0, 10);
+    let contenido, cif = false;
+    if (subtle && claveSesion) {
+      const seg = leerSeg(), c = await cifrar(claveSesion, JSON.stringify({ app: 'villa-maury', modo, grupos }));
+      contenido = JSON.stringify({ app: 'villa-maury', cifrado: true, v: seg.v === 2 ? 2 : 1, salt: seg.salt, iter: seg.iter,
+        ...(seg.v === 2 ? { wrapPw: seg.wrapPw, recSalt: seg.recSalt, recWrap: seg.recWrap } : {}), ...c });
+      cif = true;
+    } else contenido = JSON.stringify({ app: 'villa-maury', modo, grupos }, null, 2);
+    if (await guardarArchivo(`VillaMaury_respaldo_${modo}_${fecha}.json`, contenido, 'application/json')) toast(cif ? 'Respaldo cifrado listo' : 'Respaldo listo');
+  }
+  async function descifrarRespaldo(d, secreto) {
+    if (d.v === 2) {                                           // abre con la contraseña o con el código de recuperación
+      let raw;
+      try { raw = await desenvolver(secreto, unb64(d.salt), d.iter, d.wrapPw); }
+      catch { raw = await desenvolver(normCodigo(secreto), unb64(d.recSalt), d.iter, d.recWrap); }
+      return descifrar(await importarDEK(raw), d);
+    }
+    return descifrar(await derivar(secreto, unb64(d.salt), d.iter), d);   // respaldos de la versión 1
+  }
+  function restaurar(file) {
+    const r = new FileReader();
+    r.onload = async () => {
+      try {
+        let d = JSON.parse(r.result);
+        if (d && d.cifrado) {
+          const pw = await pedirClave('Respaldo cifrado', 'Escriba la contraseña (o el código de recuperación) con que se creó este respaldo.');
+          if (pw === null) return;
+          try { d = JSON.parse(await descifrarRespaldo(d, pw)); }
+          catch { toast('Contraseña o código incorrecto, o archivo dañado'); return; }
+        }
+        const arr = Array.isArray(d) ? d : d.grupos;
+        if (!Array.isArray(arr)) throw 0;
+        if (!(await confirmar(`Se reemplazarán los datos del modo actual por ${arr.length} grupo(s) del respaldo. ¿Continuar?`))) return;
+        grupos = arr.map(normalizar); guardar(); renderTodo(); toast('Respaldo restaurado');
+      } catch { toast('El archivo no es un respaldo válido'); }
+    };
+    r.readAsText(file);
+  }
+
+  /* ----- Informe organizado para imprimir ----- */
+  function informeHTML(tipo, ocul) {
+    const V = (k, v) => (ocul && SENSIBLES.includes(k)) ? ocultar(v) : (v || '—');
+    const e = esc, fecha = new Date().toLocaleDateString('es-VE', { day: '2-digit', month: 'long', year: 'numeric' });
+    const nP = grupos.reduce((t, g) => t + g.miembros.length, 0);
+    const cab = t => `<h1>Consejo Comunal Villa Maury</h1><div class="sub"><b>${e(t)}</b> · ${grupos.length} grupos familiares · ${nP} personas · Impreso el ${e(fecha)}${ocul ? ' · Datos sensibles ocultos' : ''}</div>`;
+    const ci = m => (m.cedulado === 'No' || !m.cedula) ? 'Sin cédula' : V('cedula', m.cedula);
+    const estudios = m => m.estudia === 'Sí' ? [m.carreraCursa || 'Estudia', m.institucion].filter(Boolean).join(' — ') : (m.gradoInstruccion || '—');
+    const salud = m => [m.padeceEnfermedad === 'Sí' ? 'Enfermedad: ' + V('enfermedadQuePadece', m.enfermedadQuePadece || 'Sí') : '',
+      m.tomaMedicamentos === 'Sí' ? 'Medicamentos: ' + V('medicamentosCuales', m.medicamentosCuales || 'Sí') : ''].filter(Boolean).join('; ') || '—';
+    const jefeDe = g => g.miembros.find(esJefe) || g.miembros[0] || {};
+    const clave = g => { const j = jefeDe(g); return ((j.primerApellido || '') + ' ' + (j.primerNombre || g.nombreJefe || '')).toLowerCase(); };
+    const ord = grupos.slice().sort((a, b) => clave(a).localeCompare(clave(b), 'es'));
+    const ms = g => g.miembros.slice().sort((a, b) => (Number(esJefe(b)) - Number(esJefe(a))) || ((edad(b.fechaNacimiento) ?? -1) - (edad(a.fechaNacimiento) ?? -1)));
+    const nec = g => (g.necesidades || []).join(', ') || 'Ninguna registrada';
+    const fila = (m, i) => `<tr><td>${i + 1}</td><td>${e(nombreDe(m))}${esJefe(m) ? ' (jefe/a)' : ''}</td><td>${e(m.parentesco || '')}</td><td>${edad(m.fechaNacimiento) ?? '—'}</td><td>${e(m.sexo || '')}</td><td>${e(m.estadoCivil || '')}</td><td>${e(ci(m))}</td><td>${e(V('nroTelefonico', m.nroTelefonico))}</td><td>${e(estudios(m))}</td><td>${e(m.ocupacion || '—')}</td><td>${e(salud(m))}</td></tr>`;
+    const cols = '<tr><th>N.º</th><th>Nombre y apellido</th><th>Parentesco</th><th>Edad</th><th>Sexo</th><th>Estado civil</th><th>Cédula</th><th>Teléfono</th><th>Estudios</th><th>Profesión u oficio</th><th>Salud</th></tr>';
+    if (tipo === 'ficha') {
+      return '<div class="inf">' + ord.map(g => `<section class="ficha">${cab('Ficha del grupo familiar')}
+        <div class="datos"><b>Jefe/a de familia:</b> ${e(g.nombreJefe)} · ${e(ci(jefeDe(g)))} · <b>Teléfono:</b> ${e(V('telefono', g.telefono))} · <b>Vivienda:</b> ${e(g.condicionVivienda || '—')}${g.torreSocio ? ` · <b>Torre o socio productivo:</b> ${e(g.torreSocio)}` : ''}<br>
+        <b>Dirección:</b> ${e(V('direccion', g.direccion))}<br><b>Necesidades:</b> ${e(nec(g))}</div>
+        <table><thead>${cols}</thead><tbody>${ms(g).map(fila).join('')}</tbody></table></section>`).join('') + '</div>';
+    }
+    if (tipo === 'listado') {
+      return `<div class="inf">${cab('Listado general de personas por grupo familiar')}<table><thead>${cols}</thead><tbody>` +
+        ord.map(g => `<tr class="banda"><td colspan="11">Familia ${e(g.nombreJefe)} · ${e(V('direccion', g.direccion))} ${g.torreSocio ? ` · Torre/socio: ${e(g.torreSocio)}` : ''} · Necesidades: ${e(nec(g))}</td></tr>` + ms(g).map(fila).join('')).join('') + '</tbody></table></div>';
+    }
+    return `<div class="inf">${cab('Resumen de necesidades por grupo familiar')}<table><thead><tr><th>N.º</th><th>Jefe/a de familia</th><th>Cédula</th><th>Teléfono</th><th>Dirección</th><th>Vivienda</th><th>Torre / socio productivo</th><th>Personas</th><th>Necesidades</th><th>Con enfermedad</th></tr></thead><tbody>` +
+      ord.map((g, i) => `<tr><td>${i + 1}</td><td>${e(g.nombreJefe)}</td><td>${e(ci(jefeDe(g)))}</td><td>${e(V('telefono', g.telefono))}</td><td>${e(V('direccion', g.direccion))}</td><td>${e(g.condicionVivienda || '—')}</td><td>${e(g.torreSocio || '—')}</td><td>${g.miembros.length}</td><td>${e(nec(g))}</td><td>${g.miembros.filter(m => m.padeceEnfermedad === 'Sí').length}</td></tr>`).join('') + '</tbody></table></div>';
+  }
+  function exportarInforme() {
+    if (!grupos.length) { toast('No hay datos para imprimir'); return; }
+    abrirDialogo('Exportar para imprimir', `
+      <fieldset><legend>¿Qué desea imprimir?</legend><div class="checks" style="grid-template-columns:1fr">
+        <label><input type="radio" name="tipo" value="ficha" checked> <span><b>Fichas por familia:</b> una página por grupo, con todos sus integrantes</span></label>
+        <label><input type="radio" name="tipo" value="listado"> <span><b>Listado general:</b> una sola tabla con todas las personas, agrupadas por familia</span></label>
+        <label><input type="radio" name="tipo" value="resumen"> <span><b>Resumen de necesidades:</b> una fila por familia</span></label>
+      </div></fieldset>
+      <fieldset><div class="checks" style="grid-template-columns:1fr">
+        <label><input type="checkbox" name="ocul" ${mask ? 'checked' : ''}> Ocultar cédulas, teléfonos, direcciones y datos de salud (recomendado)</label>
+      </div></fieldset>
+      <p class="nota">Se abrirá la ventana de impresión: elija su impresora o “Guardar como PDF”. La hoja sale en horizontal y las familias van en orden alfabético.</p>`,
+      async d => { $('#informe').innerHTML = informeHTML(d.tipo || 'ficha', d.ocul === 'on'); document.body.className = 'print-informe'; setTimeout(() => window.print(), 150); }, 'Imprimir');
+  }
+
+  /* ============ Render general ============ */
+  function renderTodo() {
+    const b = $('#banner');
+    b.className = modo; 
+    b.textContent = modo === 'demo' ? 'Modo demostración: todos los datos son ficticios y no afectan el registro real.' : 'Modo datos reales: estás viendo el registro verdadero de la comunidad.';
+    $('#swModo').setAttribute('aria-pressed', modo === 'demo');
+    $('#swModo').textContent = modo === 'demo' ? 'Modo demostración' : 'Modo datos reales';
+    $('#swMask').setAttribute('aria-pressed', mask);
+    $('#swMask').textContent = mask ? 'Datos sensibles ocultos' : 'Datos sensibles visibles';
+    $('#segEstado').textContent = subtle ? 'Protegido con contraseña. Cifrado AES-256 activo para los datos reales.' : 'Cifrado no disponible en este navegador o dirección (se requiere https o abrir el archivo directamente): los datos NO están protegidos.';
+    renderPanel(); renderLista();
+  }
+
+  function renderProyecto() {
+    const p = rd(KEY_PROY, {});
+    const f = $('#formProyecto');
+    ['titulo', 'autor', 'tutor', 'institucion', 'objetivo'].forEach(k => f[k].value = p[k] || '');
+    const t = p.titulo || 'Sistema de registro de grupos familiares';
+    const s = [p.autor && 'Autor/a: ' + p.autor, p.tutor && 'Tutor/a: ' + p.tutor, p.institucion].filter(Boolean).join(' · ') || 'Consejo Comunal Villa Maury';
+    $('#hTitulo').textContent = t; $('#hSub').textContent = s;
+    $('#pTitulo').textContent = t; $('#pSub').textContent = s + ' — Consejo Comunal Villa Maury';
+    document.title = t;
+  }
+
+  /* ============ Eventos ============ */
+  const gId = id => grupos.find(g => g.id === id);
+  document.addEventListener('click', async e => {
+    const t = e.target.closest('[data-a],[data-tab]');
+    if (!t) return;
+    if (t.dataset.tab) {
+      document.querySelectorAll('.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + t.dataset.tab));
+      document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b === t));
+      if (t.dataset.tab === 'panel') renderPanel();
+      return;
+    }
+    const a = t.dataset.a, g = gId(t.dataset.g), mi = g && g.miembros.find(m => m.id === t.dataset.m);
+    switch (a) {
+      case 'modo': modo = modo === 'demo' ? 'real' : 'demo'; lsSet(KEY_MODO, modo); await cargar();
+        if (modo === 'demo' && !grupos.length) { grupos = demoData(); guardar(); } abiertos.clear(); renderTodo(); break;
+      case 'mask': mask = !mask; lsSet(KEY_MASK, mask ? '1' : '0'); renderTodo(); break;
+      case 'nuevo-grupo': formGrupo(null); break;
+      case 'editar-grupo': g && formGrupo(g); break;
+      case 'borrar-grupo': if (g && await confirmar(`¿Eliminar el grupo de ${g.nombreJefe} y todos sus miembros?`)) { grupos = grupos.filter(x => x !== g); guardar(); renderTodo(); toast('Grupo eliminado'); } break;
+      case 'toggle': if (g) { abiertos.has(g.id) ? abiertos.delete(g.id) : abiertos.add(g.id); renderLista(); } break;
+      case 'nuevo-miembro': g && formMiembro(g, null); break;
+      case 'editar-miembro': g && mi && formMiembro(g, mi); break;
+      case 'borrar-miembro': if (g && mi && await confirmar(`¿Quitar a ${nombreDe(mi)} del grupo?`)) { g.miembros = g.miembros.filter(x => x !== mi); guardar(); renderTodo(); toast('Miembro eliminado'); } break;
+      case 'cerrar': $('#dlg').close(); break;
+      case 'no': $('#dlg').close(); break;
+      case 'csv': await exportarCSV(); break;
+      case 'respaldo': await respaldo(); break;
+      case 'compartir': compartir(); break;
+      case 'bloquear': bloquear(); break;
+      case 'salir': salirPrograma(); break;
+      case 'reabrir': location.reload(); break;
+      case 'sync-abrir': syncConfig(); break;
+      case 'sync-ahora': if (syncActivo()) { await sincronizarTodo(); toast(SYNC.estado === 'ok' ? 'Sincronizado' : 'No se pudo sincronizar'); } else toast('La sincronización no está activa'); break;
+      case 'sync-compartir': {
+        const u = urlSync();
+        if (!u) { toast('Primero configure el servidor'); break; }
+        const a = document.createElement('a'); a.href = u + '/VillaMaury_Registro.html' + (SYNC.cfg.tok ? '?tok=' + encodeURIComponent(SYNC.cfg.tok) : ''); a.download = 'VillaMaury_Registro.html'; document.body.appendChild(a); a.click(); a.remove();
+        toast('Descargando la copia lista para compartir: adjúntela al correo'); break;
+      }
+      case 'enlace-copiar': toast(await copiarTexto(enlaceCompartir()) ? 'Enlace copiado' : 'No se pudo copiar: selecciónelo y copie manualmente'); break;
+      case 'enlace-correo': { const u = enlaceCompartir(); location.href = 'mailto:?subject=' + encodeURIComponent('Villa Maury - Registro de grupos familiares') + '&body=' + encodeURIComponent('Abra este enlace para usar el programa del registro de grupos familiares:\n\n' + u + '\n\nLa contraseña se la envío por otro medio. Todo lo que se registre se verá en todos los equipos en tiempo real.'); break; }
+      case 'qr-descargar': {
+        try { const im = new Image(), svg = qrSVG(enlaceCompartir(), 720); im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 720; c.getContext('2d').drawImage(im, 0, 0); c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'VillaMaury_QR.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
+        catch { toast('No se pudo crear el QR'); } break;
+      }
+      case 'sync-off': SYNC.cfg = {}; wr(KEY_SYNC, SYNC.cfg); syncParar(); toast('Sincronización desconectada'); break;
+      case 'unirse': pantallaUnirse(); break;
+      case 'crear-propio': SYNC.irACrear = true; pantallaBloqueo(); break;
+      case 'cambiar-clave': cambiarClave(); break;
+      case 'nuevo-codigo': nuevoCodigoRecuperacion(); break;
+      case 'olvide': pantallaRecuperar(); break;
+      case 'volver-bloqueo': SYNC.irACrear = true; pantallaBloqueo(); break;
+      case 'borrar-todo': borrarProtegido(); break;
+      case 'copiar-codigo': toast((await copiarTexto(codigoMostrado)) ? 'Código copiado' : 'Seleccione el código y cópielo'); break;
+      case 'descargar-codigo': await guardarArchivo('VillaMaury_codigo_recuperacion.txt', hojaCodigo(codigoMostrado), 'text/plain;charset=utf-8'); break;
+      case 'continuar-codigo': codigoMostrado = null; await entrar(); break;
+      case 'informe': exportarInforme(); break;
+      case 'instalar': if (eventoInstalar) { eventoInstalar.prompt(); try { await eventoInstalar.userChoice; } catch { /* cancelado */ } eventoInstalar = null; actualizarInstalar(); } break;
+      case 'buscar-cedula': buscarPorCedula(); break;
+      case 'limpiar-cedula': limpiarCedula(); break;
+      case 'continuar-sin': await entrar(); break;
+      case 'copiar-enlace': await copiarEnlace(); break;
+      case 'descargar-qr': await guardarArchivo('VillaMaury_QR.svg', qrSvg(urlCompartir()), 'image/svg+xml'); break;
+      case 'restaurar': $('#fileRestaurar').click(); break;
+      case 'demo':
+        if (modo !== 'demo') { modo = 'demo'; lsSet(KEY_MODO, 'demo'); await cargar(); }
+        if (!grupos.length || await confirmar('Esto reemplaza los datos del modo demostración. ¿Continuar?')) { grupos = demoData(); guardar(); abiertos.clear(); }
+        renderTodo(); toast('Datos de demostración cargados'); break;
+      case 'vaciar': if (await confirmar(`Se borrarán TODOS los datos del ${modo === 'demo' ? 'modo demostración' : 'modo datos reales'}. ¿Continuar?`)) { grupos = []; guardar(); renderTodo(); toast('Datos vaciados'); } break;
+      case 'imprimir-panel': document.body.className = 'print-panel'; window.print(); break;
+      case 'imprimir-grupos': document.body.className = 'print-grupos'; window.print(); break;
+    }
+  });
+  window.addEventListener('afterprint', () => { document.body.className = ''; const i = $('#informe'); if (i) i.innerHTML = ''; });
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details.mi').forEach(d => d.open = true));
+  $('#buscador').addEventListener('input', renderLista);
+  $('#fileRestaurar').addEventListener('change', e => { if (e.target.files[0]) restaurar(e.target.files[0]); e.target.value = ''; });
+  $('#formProyecto').addEventListener('submit', e => {
+    e.preventDefault();
+    wr(KEY_PROY, Object.fromEntries(new FormData(e.target).entries())); syncProyecto();
+    renderProyecto(); toast('Ficha guardada');
+  });
+
+  /* ============ Instalar como aplicación (PWA) ============ */
+  const PWA_ACTIVA = true;
+  let eventoInstalar = null;
+  const enWeb = /^https?:/.test(location.protocol);
+  const yaInstalada = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (PWA_ACTIVA && enWeb) {
+    [['manifest', 'manifest.webmanifest'], ['apple-touch-icon', 'icon-192.png']].forEach(([rel, href]) => { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); });
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { /* sin soporte en este navegador */ });
+  }
+  function actualizarInstalar() {
+    const b = $('#btnInstalar'), t = $('#instEstado'); if (!b || !t) return;
+    b.hidden = !eventoInstalar;
+    t.textContent = yaInstalada() ? 'Ya está abierta como aplicación instalada.'
+      : eventoInstalar ? 'Este navegador permite instalarla ahora mismo con el botón.'
+      : (PWA_ACTIVA && enWeb) ? 'Si no ve el botón, use el menú del navegador (pasos abajo).'
+      : 'Para instalarla en el teléfono o con un clic, publique la página en internet. En Windows, use Instalar_como_app.bat.';
+  }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); eventoInstalar = e; actualizarInstalar(); });
+  window.addEventListener('appinstalled', () => { eventoInstalar = null; actualizarInstalar(); toast('Aplicación instalada'); });
+  actualizarInstalar();
+  renderProyecto();
+  pantallaBloqueo();
+})();
+</script>
+</body>
+</html>
